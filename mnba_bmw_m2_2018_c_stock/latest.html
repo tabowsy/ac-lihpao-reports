@@ -185,6 +185,7 @@
   .b-lucky { background: rgba(255,159,10,.18); color: var(--warn); }
   .b-weak { background: rgba(255,69,58,.16); color: var(--err); }
   .b-strong { background: rgba(48,209,88,.16); color: var(--ok); }
+  .b-trade { background: rgba(100,210,255,.16); color: var(--c1); }
   .b-normal { background: rgba(152,152,157,.16); color: var(--muted); }
   .b-notcount { background: rgba(255,69,58,.20); color: var(--err); border: 1px solid rgba(255,69,58,.38); }
   .b-tc { background: rgba(100,210,255,.16); color: var(--c1); }
@@ -368,7 +369,7 @@
 
 <script>
 const D = {
-"generatedAt":"2026-12-24 14:00:09","car":"mnba_bmw_m2_2018_c_stock","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":4,"validCount":4,"notCountCount":0,"poolCount":4,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/13 00:30–00:32","sessionKey":"20261113-0030","pbId":3,"prevPbId":2,"defaultSessionIdx":0,"defaultLapId":3,"gridLen":200,
+"generatedAt":"2026-12-24 14:09:22","car":"mnba_bmw_m2_2018_c_stock","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":4,"validCount":4,"notCountCount":0,"poolCount":4,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/13 00:30–00:32","sessionKey":"20261113-0030","pbId":3,"prevPbId":2,"defaultSessionIdx":0,"defaultLapId":3,"gridLen":200,
 "allTimeBest":{"file":"mnba_bmw_m2_2018_c_stock_SM_106955.ghost","ms":106955,"date":"11/13 00:32","s1":40.028,"s2":31.202,"s3":35.725,"source":"ghost" },
 "best":{"file":"mnba_bmw_m2_2018_c_stock_SM_106955.ghost","ms":106955,"date":"11/13 00:32","s1":40.028,"s2":31.202,"s3":35.725,"source":"ghost","cuts":0 },
 "prev":{"file":"mnba_bmw_m2_2018_c_stock_ST_118588.ghost","ms":118588,"date":"11/12 17:35","s1":44.348,"s2":34.430,"s3":39.810,"source":"ghost" },
@@ -568,22 +569,32 @@ function renderActiveComparison() {
     <div class="card card-warn"><div class="kpi-lbl">Most Unstable</div><div class="kpi-val warn">${lz.short}</div><div class="kpi-sub mono">σ ${lz.std.toFixed(3)}s · ${lz.spread.toFixed(2)}s spread</div></div>
   `;
 
-  const zStats = D.zones.map(z => {
+  const zStats = D.zones.map((z, idx) => {
     const dT = target.zt[z.id] - base.zt[z.id];
     const bSpd = target.zs[z.id], pSpd = base.zs[z.id];
     const bFrac = target.zf[z.id], pFrac = base.zf[z.id];
-    return { z, dT, bSpd, pSpd, bFrac, pFrac, latDiffM: (bFrac - pFrac) * z.width };
+    const nextZ = idx + 1 < D.zones.length ? D.zones[idx + 1] : null;
+    const nextDT = nextZ ? (target.zt[nextZ.id] - base.zt[nextZ.id]) : 0;
+    const pairDT = nextZ ? (dT + nextDT) : dT;
+    const isTradeOff = (z.dir !== 'S' && nextZ && dT > 0.04 && nextDT < -0.04 && pairDT <= 0.01);
+    return { z, dT, nextZ, nextDT, pairDT, isTradeOff, bSpd, pSpd, bFrac, pFrac, latDiffM: (bFrac - pFrac) * z.width };
   });
   const tips = [];
   if (!target.valid) tips.push(`【NOT COUNT】此圈切灣/出界 ${target.cuts} 次，僅供分析路線與煞車差異，已排除於 PB 與統計之外。`);
-  zStats.filter(x => x.z.dir !== 'S' && x.dT > 0.05).sort((a,b) => b.dT - a.dT).slice(0, 2).forEach(x => {
+  // Report smart combo trade-offs (sacrifice this corner, net gain on next corner/straight!)
+  zStats.filter(x => x.isTradeOff).sort((a,b) => a.pairDT - b.pairDT).slice(0, 1).forEach(x => {
+    tips.push(`【聰明取捨】${x.z.short} 雖慢 ${fmtD(x.dT)}，但銜接 ${cornerEn(x.nextZ)} 賺回 ${fmtD(x.nextDT)}（合計淨賺 ${fmtD(x.pairDT)}），這個犧牲節奏是對的，不用硬拼前彎！`);
+  });
+  // Only flag corners that are genuine losses (NOT smart trade-offs!)
+  zStats.filter(x => x.z.dir !== 'S' && !x.isTradeOff && x.dT > 0.05).sort((a,b) => b.dT - a.dT).slice(0, 2).forEach(x => {
     let lh = '';
     if (Math.abs(x.latDiffM) >= 0.8) {
       if (x.z.dir === 'L' && x.latDiffM > 0) lh = `，彎心偏離左內緣 ${Math.abs(x.latDiffM).toFixed(1)}m`;
       else if (x.z.dir === 'R' && x.latDiffM < 0) lh = `，彎心偏離右內緣 ${Math.abs(x.latDiffM).toFixed(1)}m`;
       else lh = `，走線差 ${Math.abs(x.latDiffM).toFixed(1)}m`;
     }
-    tips.push(`【優先修正】${x.z.name} 慢了 ${fmtD(x.dT)}（彎心 ${x.bSpd.toFixed(1)} vs ${x.pSpd.toFixed(1)} km/h${lh}）。`);
+    const comboNote = (x.nextZ && x.nextDT > 0.04) ? `（連帶 ${cornerEn(x.nextZ)} 也慢 ${fmtD(x.nextDT)}）` : '';
+    tips.push(`【優先修正】${x.z.name} 慢了 ${fmtD(x.dT)}${comboNote}（彎心 ${x.bSpd.toFixed(1)} vs ${x.pSpd.toFixed(1)} km/h${lh}）。`);
   });
   const best1 = zStats.filter(x => x.z.dir !== 'S' && x.dT < -0.05).sort((a,b) => a.dT - b.dT)[0];
   if (best1) tips.push(`【本圈亮點】${best1.z.name} 比 ${A_baseLbl} 快了 ${fmtD(best1.dT)}（彎心 ${best1.bSpd.toFixed(1)} vs ${best1.pSpd.toFixed(1)} km/h）。`);
@@ -593,7 +604,7 @@ function renderActiveComparison() {
   tips.forEach(t => {
     const li = document.createElement('li');
     if (t.includes('穩定度')) li.className = 'warn';
-    if (t.includes('亮點')) li.className = 'ok';
+    if (t.includes('亮點') || t.includes('聰明取捨')) li.className = 'ok';
     li.textContent = t;
     tipsEl.appendChild(li);
   });
@@ -602,10 +613,13 @@ function renderActiveComparison() {
   zRows.innerHTML = '';
   zStats.forEach(x => {
     const z = x.z, tr = document.createElement('tr'); tr.className = 'click';
-    const dc = x.dT < -0.05 ? 'ok' : x.dT > 0.05 ? 'err' : 'muted';
+    const dc = x.dT < -0.05 ? 'ok' : (x.isTradeOff ? 'muted' : (x.dT > 0.05 ? 'err' : 'muted'));
+    const statusBadge = x.isTradeOff
+      ? `<span class="badge b-trade">Trade-off</span>`
+      : `<span class="badge b-${z.badge}">${z.dir==='S'?'Straight':badgeEn(z.badge)}</span>`;
     tr.innerHTML = `
       <td><strong>${cornerEn(z)}</strong></td>
-      <td><span class="badge b-${z.badge}">${z.dir==='S'?'Straight':badgeEn(z.badge)}</span></td>
+      <td>${statusBadge}</td>
       <td class="r mono ${dc}">${fmtD(x.dT)}</td>
       <td class="r mono muted">${z.std.toFixed(3)} / ${z.spread.toFixed(2)}s</td>
       <td class="r mono">${x.bSpd.toFixed(1)} / ${x.pSpd.toFixed(1)}</td>

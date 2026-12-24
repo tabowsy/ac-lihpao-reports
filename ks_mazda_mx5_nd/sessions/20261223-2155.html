@@ -1,155 +1,260 @@
 ﻿<!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="麗寶教練" />
-<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)" />
-<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#000000" id="themeMeta" />
 <title>麗寶 23彎 自動駕駛教練報告</title>
 <style>
-  :root {
-    --bg: #0f1217; --card: #171c24; --border: #28303d; --fg: #e6ebf2; --muted: #94a0b2;
-    --primary: #3b82f6; --ok: #22c55e; --err: #ef4444; --warn: #f59e0b; --c1: #38bdf8;
-    --asphalt: #242933; --asphalt2: #2a303b;
+  :root, [data-theme="dark"] {
+    --bg: #000000;
+    --bg-grad: radial-gradient(900px 420px at 15% -10%, rgba(10,132,255,.16), transparent 60%), radial-gradient(700px 380px at 90% 0%, rgba(48,209,88,.10), transparent 55%), #000000;
+    --card: rgba(28, 28, 30, 0.78);
+    --card-solid: #1c1c1e;
+    --card-sub: rgba(44, 44, 46, 0.65);
+    --border: rgba(255, 255, 255, 0.10);
+    --fg: #f5f5f7;
+    --muted: #98989d;
+    --primary: #0a84ff;
+    --ok: #30d158;
+    --err: #ff453a;
+    --warn: #ff9f0a;
+    --c1: #64d2ff;
+    --hud-bg: rgba(20, 20, 22, 0.72);
+    --canvas-bg: #111317;
+    --asphalt: #2b2f36;
+    --asphalt2: #323740;
+    --grass: #1c2c1f;
+    --grass2: #18251a;
+    --sky-top: #0b1220;
+    --sky-bot: #1a2433;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
   }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f4f6f9; --card: #ffffff; --border: #dde2ea; --fg: #18202c; --muted: #5a6577;
-      --primary: #2563eb; --ok: #16a34a; --err: #dc2626; --warn: #d97706; --c1: #0284c7;
-      --asphalt: #4b5563; --asphalt2: #546070;
-    }
+  [data-theme="light"] {
+    --bg: #f2f2f7;
+    --bg-grad: radial-gradient(900px 420px at 10% -10%, rgba(0,122,255,.10), transparent 60%), radial-gradient(700px 380px at 90% 0%, rgba(52,199,89,.08), transparent 55%), #f2f2f7;
+    --card: rgba(255, 255, 255, 0.84);
+    --card-solid: #ffffff;
+    --card-sub: rgba(118, 118, 128, 0.10);
+    --border: rgba(60, 60, 67, 0.12);
+    --fg: #1c1c1e;
+    --muted: #6c6c70;
+    --primary: #007aff;
+    --ok: #28a745;
+    --err: #ff3b30;
+    --warn: #ff9500;
+    --c1: #0071e3;
+    --hud-bg: rgba(255, 255, 255, 0.78);
+    --canvas-bg: #e9edf2;
+    --asphalt: #4f5661;
+    --asphalt2: #58606c;
+    --grass: #6a8f63;
+    --grass2: #5f8259;
+    --sky-top: #8cb7e8;
+    --sky-bot: #d6e6f7;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 40px; }
-  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-  h1 { margin: 0; font-size: 20px; }
-  h2 { margin: 0 0 10px; font-size: 15px; }
-  .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--fg);
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 44px; }
+
+  /* iOS Header */
+  .nav-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px; background: var(--card);
+    border: 1px solid var(--border); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  }
+  .back-link:active { opacity: 0.75; }
+  .theme-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--card); color: var(--fg); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 600;
+    cursor: pointer; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  }
+  header { margin-bottom: 14px; }
+  h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 10px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .gen { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+  /* Glass Cards */
   .grid { display: grid; gap: 12px; }
   .kpis { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 14px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-  .card-ok { border-color: var(--ok); }
-  .card-warn { border-color: var(--warn); }
-  .card-err { border-color: var(--err); }
-  .kpi-lbl { font-size: 12px; color: var(--muted); }
-  .kpi-val { font-size: 22px; font-weight: 700; margin: 2px 0; }
-  .kpi-sub { font-size: 12px; color: var(--muted); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 15px;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: var(--shadow);
+  }
+  .card-ok { border-color: rgba(48, 209, 88, 0.45); }
+  .card-warn { border-color: rgba(255, 159, 10, 0.45); }
+  .card-err { border-color: rgba(255, 69, 58, 0.45); }
+  .kpi-lbl { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+  .kpi-val { font-size: 24px; font-weight: 700; margin: 3px 0; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 11px; color: var(--muted); }
   .two-col { grid-template-columns: 1fr 1fr; margin-bottom: 14px; }
-  @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+  @media (max-width: 880px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* Controls */
+  .sel-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 10px 12px; margin-bottom: 14px;
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    box-shadow: var(--shadow); font-size: 12px;
+  }
+  .sel-grp { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 210px; }
+  .sel-lbl { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  button {
+    background: var(--card-sub); color: var(--fg); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: transform .08s ease, background .15s ease;
+  }
+  button:active { transform: scale(0.96); }
+  button.primary { background: var(--primary); color: #fff; border-color: transparent; }
+  button.active { background: var(--fg); color: var(--bg); border-color: transparent; }
+  select {
+    background: var(--card-sub); color: var(--fg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 7px 10px; font-size: 13px; font-weight: 500;
+    cursor: pointer; max-width: 100%; outline: none;
+  }
+  select:focus { border-color: var(--primary); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+
+  /* Tips */
   .tips { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .tips li { background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--primary); padding: 9px 12px; border-radius: 6px; font-size: 13px; }
+  .tips li {
+    background: var(--card-sub); border: 1px solid var(--border);
+    border-left: 3.5px solid var(--primary);
+    padding: 10px 12px; border-radius: 12px; font-size: 13px;
+  }
   .tips li.warn { border-left-color: var(--warn); }
   .tips li.ok { border-left-color: var(--ok); }
-  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  button { background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
-  button:hover { border-color: var(--primary); }
-  button.primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
-  button.active { border-color: var(--primary); color: var(--primary); font-weight: 600; }
-  select { background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 12px; cursor: pointer; max-width: 100%; }
-  select:hover, select:focus { border-color: var(--primary); outline: none; }
-  .sel-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; }
-  .sel-grp { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .sel-lbl { color: var(--muted); font-weight: 600; white-space: nowrap; }
-  tr.row-active { background: rgba(59,130,246,.12); }
-  canvas { display: block; width: 100%; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); }
-  .scrub-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+  /* Canvases & Racing HUD */
+  canvas { display: block; width: 100%; border-radius: 14px; background: var(--canvas-bg); border: 1px solid var(--border); }
+  .rel { position: relative; }
+  .hud-pill {
+    position: absolute; top: 8px; left: 8px; right: 8px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    pointer-events: none; flex-wrap: wrap;
+  }
+  .speed-card {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--hud-bg); border: 1px solid var(--border);
+    border-radius: 13px; padding: 5px 10px;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 4px 14px rgba(0,0,0,.22);
+  }
+  .spd-blk { display: flex; flex-direction: column; line-height: 1.05; }
+  .spd-tag { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .spd-num { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+  .spd-unit { font-size: 9px; color: var(--muted); margin-left: 2px; font-weight: 600; }
+  .spd-div { width: 1px; height: 22px; background: var(--border); }
+  .delta-pill {
+    padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    background: var(--hud-bg); border: 1px solid var(--border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .pedal-mini { display: flex; align-items: center; gap: 4px; }
+  .pm-bar { width: 6px; height: 22px; border-radius: 999px; background: var(--card-sub); overflow: hidden; display: flex; align-items: flex-end; }
+  .pm-fill { width: 100%; border-radius: 999px; transition: height .06s linear; }
+  .hint-br { position: absolute; bottom: 7px; right: 10px; font-size: 10px; color: var(--muted); pointer-events: none; background: var(--hud-bg); padding: 2px 7px; border-radius: 999px; backdrop-filter: blur(8px); }
+  .scrub-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; font-size: 11px; color: var(--muted); }
   input[type=range] { flex: 1; accent-color: var(--primary); cursor: pointer; }
-  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
-  .b-lucky { background: rgba(245,158,11,.18); color: var(--warn); }
-  .b-weak { background: rgba(239,68,68,.16); color: var(--err); }
-  .b-strong { background: rgba(34,197,94,.16); color: var(--ok); }
-  .b-normal { background: rgba(148,160,178,.16); color: var(--muted); }
-  .b-notcount { background: rgba(239,68,68,.20); color: var(--err); border: 1px solid rgba(239,68,68,.4); }
-  .b-tc { background: rgba(56,189,248,.16); color: var(--c1); }
-  .b-csv { background: rgba(34,197,94,.16); color: var(--ok); }
-  .empty-note { padding: 12px; font-size: 12px; color: var(--muted); background: var(--bg); border: 1px dashed var(--border); border-radius: 6px; }
+
+  /* Badges & Tables */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .b-lucky { background: rgba(255,159,10,.18); color: var(--warn); }
+  .b-weak { background: rgba(255,69,58,.16); color: var(--err); }
+  .b-strong { background: rgba(48,209,88,.16); color: var(--ok); }
+  .b-normal { background: rgba(152,152,157,.16); color: var(--muted); }
+  .b-notcount { background: rgba(255,69,58,.20); color: var(--err); border: 1px solid rgba(255,69,58,.38); }
+  .b-tc { background: rgba(100,210,255,.16); color: var(--c1); }
+  .b-csv { background: rgba(48,209,88,.16); color: var(--ok); }
+  .empty-note { padding: 12px; font-size: 12px; color: var(--muted); background: var(--card-sub); border: 1px dashed var(--border); border-radius: 12px; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  th { text-align: left; color: var(--muted); font-weight: 600; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-  td { padding: 7px 6px; border-bottom: 1px solid var(--border); }
-  tr.click:hover { background: var(--bg); cursor: pointer; }
+  th { text-align: left; color: var(--muted); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 9px 6px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  tr.click:hover { background: var(--card-sub); cursor: pointer; }
+  tr.row-active { background: rgba(10,132,255,.16); }
   .r { text-align: right; }
   .ok { color: var(--ok); } .err { color: var(--err); } .warn { color: var(--warn); } .muted { color: var(--muted); }
   .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .sbar-row { display: grid; grid-template-columns: 64px 1fr 56px 86px; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 6px; }
-  .sbar-track { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .sbar-row { display: grid; grid-template-columns: 60px 1fr 56px 86px; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 8px; }
+  .sbar-track { height: 9px; background: var(--card-sub); border-radius: 999px; overflow: hidden; }
   .sbar-fill { height: 100%; border-radius: 999px; }
   .mb { margin-bottom: 14px; }
-  .rel { position: relative; }
-  .hud { position: absolute; top: 8px; left: 10px; font-size: 12px; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
-  .hint-br { position: absolute; bottom: 6px; right: 10px; font-size: 11px; color: var(--muted); pointer-events: none; }
-  .back-link { display: inline-flex; align-items: center; gap: 4px; color: var(--primary); text-decoration: none; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
-  .back-link:hover { text-decoration: underline; }
+
   @media (max-width: 640px) {
-    .wrap { padding: 12px 10px 32px; }
-    header { align-items: flex-start; gap: 6px; margin-bottom: 12px; padding-bottom: 10px; }
-    h1 { font-size: 17px; }
+    .wrap { padding: 12px 10px 36px; }
+    h1 { font-size: 19px; }
     h2 { font-size: 14px; }
     .kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
-    .card { padding: 11px; border-radius: 9px; }
-    .kpi-lbl { font-size: 11px; }
-    .kpi-val { font-size: 18px; }
-    .kpi-sub { font-size: 11px; }
-    .sel-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; }
+    .card { padding: 12px; border-radius: 16px; }
+    .kpi-val { font-size: 19px; }
+    .sel-bar { flex-direction: column; align-items: stretch; gap: 8px; }
     .sel-grp { width: 100%; }
-    button { padding: 7px 11px; font-size: 12px; min-height: 34px; }
-    select { font-size: 16px; min-height: 38px; padding: 6px 8px; }
-    #map2d { height: 220px !important; }
-    #c3d { height: 280px !important; }
+    button { padding: 7px 12px; min-height: 34px; }
+    select { font-size: 16px; min-height: 38px; }
+    #map2d { height: 226px !important; }
+    #c3d { height: 292px !important; }
     #tele { height: 118px !important; }
-    input[type=range] { height: 28px; }
+    .spd-num { font-size: 14px; }
+    .speed-card { gap: 7px; padding: 4px 8px; }
+    .delta-pill { font-size: 11px; padding: 3px 8px; }
     .sbar-row { grid-template-columns: 50px 1fr 48px 74px; gap: 6px; font-size: 11px; }
     table { font-size: 11px; }
-    th, td { padding: 6px 5px; white-space: nowrap; }
-    .tips li { font-size: 12px; padding: 8px 10px; }
-    .hud { font-size: 11px; top: 6px; left: 8px; }
+    th, td { padding: 7px 5px; white-space: nowrap; }
+    .tips li { font-size: 12px; padding: 9px 10px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="nav-top">
+    <a class="back-link" id="homeLink" href="../index.html">← 所有報告首頁</a>
+    <button class="theme-btn" id="themeToggle" type="button">🌙 暗黑</button>
+  </div>
+
   <header>
-    <div>
-      <a class="back-link" id="homeLink" href="../index.html">← 所有報告首頁</a>
-      <h1 id="title">麗寶 23彎 自動駕駛教練報告</h1>
-      <div class="sub" id="subtitle"></div>
-    </div>
-    <div class="mono" style="font-size:12px;color:var(--muted)" id="genTime"></div>
+    <h1 id="title">麗寶 23彎 自動駕駛教練報告</h1>
+    <div class="sub" id="subtitle"></div>
+    <div class="gen mono" id="genTime"></div>
   </header>
 
   <div class="sel-bar">
     <span class="sel-lbl" id="sessBadge">本節</span>
-    <div class="sel-grp" style="flex:1;min-width:220px">
+    <div class="sel-grp">
       <span class="sel-lbl">單圈</span>
-      <select id="lapSel" style="flex:1;min-width:180px"></select>
+      <select id="lapSel" style="flex:1;min-width:160px"></select>
     </div>
-    <button id="btnSessBest" class="primary">回本節最快</button>
+    <button id="btnSessBest" class="primary" type="button">回本節最快</button>
   </div>
 
   <div class="grid kpis" id="kpis"></div>
 
   <div class="card mb">
-    <h2>本次重點建議（自動診斷）</h2>
+    <h2>本次重點建議</h2>
     <ul class="tips" id="tips"></ul>
-  </div>
-
-  <div class="card mb">
-    <h2>各系列（Session）整理 vs 目前最快基準（PB）</h2>
-    <div class="scroll-x">
-      <table>
-        <thead>
-          <tr>
-            <th>系列時間</th><th>標籤</th><th class="r mono">有效 / 無效</th><th class="r mono">系列最佳</th>
-            <th class="r mono">距目前 PB</th><th class="r mono">最佳 S1</th><th class="r mono">最佳 S2</th>
-            <th class="r mono">最佳 S3</th><th class="r mono">有效平均</th>
-          </tr>
-        </thead>
-        <tbody id="sessionRows"></tbody>
-      </table>
-    </div>
   </div>
 
   <div class="grid two-col">
@@ -157,15 +262,26 @@
       <div class="row">
         <h2 style="margin:0">雙車動畫對比</h2>
         <div style="display:flex;gap:5px;flex-wrap:wrap">
-          <button id="play2d" class="primary">暫停</button>
-          <button id="spd2d" class="mono">2x</button>
+          <button id="play2d" class="primary" type="button">暫停</button>
+          <button id="spd2d" class="mono" type="button">2x</button>
         </div>
       </div>
       <div class="rel">
-        <canvas id="map2d" style="height:260px"></canvas>
-        <div class="hud mono" id="hud2d"></div>
+        <canvas id="map2d" style="height:268px"></canvas>
+        <div class="hud-pill mono">
+          <div class="speed-card">
+            <div class="spd-blk"><span class="spd-tag" id="hud2dTLbl">本節</span><span><span class="spd-num ok" id="hud2dBSpd">0</span><span class="spd-unit">km/h</span></span></div>
+            <div class="spd-div"></div>
+            <div class="spd-blk"><span class="spd-tag" id="hud2dBLbl">PB</span><span><span class="spd-num" style="color:var(--c1)" id="hud2dPSpd">0</span><span class="spd-unit">km/h</span></span></div>
+            <div class="pedal-mini" id="hud2dPedals">
+              <div class="pm-bar" title="油門"><div class="pm-fill" id="pmThr" style="height:0%;background:var(--ok)"></div></div>
+              <div class="pm-bar" title="煞車"><div class="pm-fill" id="pmBrk" style="height:0%;background:var(--err)"></div></div>
+            </div>
+          </div>
+          <div class="delta-pill" id="hud2dDelta">0.000s</div>
+        </div>
       </div>
-      <canvas id="tele" style="height:128px;margin-top:8px;cursor:ew-resize"></canvas>
+      <canvas id="tele" style="height:128px;margin-top:9px;cursor:ew-resize"></canvas>
       <div class="scrub-row mono"><span id="distLbl">0m</span><input id="scrub2d" type="range" min="0" max="1000" value="0" /><span id="timeLbl">0.00s</span></div>
     </div>
 
@@ -176,16 +292,23 @@
           <select id="c3dSel" title="選擇彎道"></select>
         </div>
         <div style="display:flex;gap:4px;flex-wrap:wrap">
-          <button id="play3d" class="primary">暫停</button>
-          <button data-cam="apex" class="cam active">彎心</button>
-          <button data-cam="chase" class="cam">追車</button>
-          <button data-cam="top" class="cam">俯視</button>
-          <button id="elevBtn" class="mono">3x</button>
+          <button id="play3d" class="primary" type="button">暫停</button>
+          <button data-cam="apex" class="cam active" type="button">彎心</button>
+          <button data-cam="chase" class="cam" type="button">追車</button>
+          <button data-cam="top" class="cam" type="button">俯視</button>
+          <button id="elevBtn" class="mono" type="button">3x</button>
         </div>
       </div>
       <div class="rel">
-        <canvas id="c3d" style="height:338px;cursor:grab;touch-action:none"></canvas>
-        <div class="hud mono" id="hud3d"></div>
+        <canvas id="c3d" style="height:348px;cursor:grab;touch-action:none"></canvas>
+        <div class="hud-pill mono">
+          <div class="speed-card">
+            <div class="spd-blk"><span class="spd-tag">本節</span><span><span class="spd-num ok" id="hud3dBSpd">0</span><span class="spd-unit">km/h</span></span></div>
+            <div class="spd-div"></div>
+            <div class="spd-blk"><span class="spd-tag">PB</span><span><span class="spd-num" style="color:var(--c1)" id="hud3dPSpd">0</span><span class="spd-unit">km/h</span></span></div>
+          </div>
+          <div class="delta-pill" id="hud3dDiff">Δ 0.0</div>
+        </div>
         <div class="hint-br">拖曳旋轉 · 滾輪縮放</div>
       </div>
       <div class="scrub-row mono"><span>入彎</span><input id="scrub3d" type="range" min="0" max="1000" value="480" /><span>出彎</span></div>
@@ -193,12 +316,12 @@
   </div>
 
   <div class="card mb">
-    <h2>各彎道穩定度：「運氣好 / 不穩」雷達圖（統計你最快前 <span id="poolN"></span> 份幽靈車標準差 σ）</h2>
+    <h2>各彎道穩定度：「運氣好 / 不穩」雷達圖（最快前 <span id="poolN"></span> 圈標準差 σ）</h2>
     <div id="stabBars"></div>
   </div>
 
   <div class="card mb">
-    <h2>15 區段完整數據表（點擊列跳轉動畫）</h2>
+    <h2>15 區段完整數據表（點擊列跳轉 2D / 3D）</h2>
     <div class="scroll-x">
       <table>
         <thead>
@@ -213,7 +336,7 @@
   </div>
 
   <div class="card mb">
-    <h2>有效單圈歷史紀錄（Ghost 永久備份 + 有效 CSV）</h2>
+    <h2>本節有效單圈紀錄</h2>
     <div class="scroll-x">
       <table>
         <thead><tr><th>時間</th><th>來源</th><th>檔名</th><th class="r mono">總時間</th><th class="r mono">S1</th><th class="r mono">S2</th><th class="r mono">S3</th></tr></thead>
@@ -223,14 +346,14 @@
   </div>
 
   <div class="card card-err">
-    <h2>NOT COUNT / 失敗圈紀錄（嚴格排除於 PB、理論最佳與穩定度 σ 之外）</h2>
+    <h2>本節 NOT COUNT / 失敗圈（已排除於 PB 與統計）</h2>
     <div id="notCountWrap"></div>
   </div>
 </div>
 
 <script>
 const D = {
-"generatedAt":"2026-12-24 12:25:14","car":"ks_mazda_mx5_nd","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":29,"validCount":29,"notCountCount":4,"poolCount":10,"hasTc":true,"pedalSource":"csv","mode":"vs_pb","latestSessionLabel":"12/23 21:55–22:12","sessionKey":"20261223-2155","pbId":32,"prevPbId":14,"defaultSessionIdx":1,"defaultLapId":20,"gridLen":200,
+"generatedAt":"2026-12-24 13:36:08","car":"ks_mazda_mx5_nd","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":29,"validCount":29,"notCountCount":4,"poolCount":10,"hasTc":true,"pedalSource":"csv","mode":"vs_pb","latestSessionLabel":"12/23 21:55–22:12","sessionKey":"20261223-2155","pbId":32,"prevPbId":14,"defaultSessionIdx":1,"defaultLapId":20,"gridLen":200,
 "allTimeBest":{"file":"ks_mazda_mx5_nd_SM_124492.ghost + CSV","ms":124492,"date":"12/23 22:58","s1":47.659,"s2":35.812,"s3":41.021,"source":"ghost+csv" },
 "best":{"file":"ks_mazda_mx5_nd_SM_125136.ghost + CSV + CSV","ms":125136,"date":"12/23 22:08","s1":47.962,"s2":35.965,"s3":41.209,"source":"ghost+csv","cuts":0 },
 "prev":{"file":"ks_mazda_mx5_nd_SM_124492.ghost + CSV","ms":124492,"date":"12/23 22:58","s1":47.659,"s2":35.812,"s3":41.021,"source":"ghost+csv" },
@@ -280,6 +403,24 @@ const D = {
 ;
 
 const fmtLap = ms => { const s = ms/1000, m = Math.floor(s/60); return `${m}:${(s-m*60).toFixed(3).padStart(6,'0')}`; };
+
+// -------- Theme Toggle (default: dark, persisted across pages) --------
+const themeMeta = document.getElementById('themeMeta');
+const themeBtn = document.getElementById('themeToggle');
+function applyTheme(t) {
+  const mode = t === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', mode);
+  if (themeBtn) themeBtn.textContent = mode === 'dark' ? '🌙 暗黑' : '☀️ 亮色';
+  if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#000000' : '#f2f2f7');
+  try { localStorage.setItem('acCoachTheme', mode); } catch {}
+}
+applyTheme((() => { try { return localStorage.getItem('acCoachTheme') || 'dark'; } catch { return 'dark'; } })());
+if (themeBtn) themeBtn.onclick = () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+  if (typeof draw2d === 'function') draw2d();
+  if (typeof draw3d === 'function') draw3d();
+};
 const fmtSec = s => { const m = Math.floor(s/60); return `${m}:${(s-m*60).toFixed(3).padStart(6,'0')}`; };
 const fmtD = v => `${v>=0?'+':''}${v.toFixed(3)}s`;
 const lerp = (a,b,t) => a + (b-a)*t;
@@ -288,26 +429,14 @@ const getCSS = (k,f) => getComputedStyle(document.documentElement).getPropertyVa
 // Header & KPIs
 const validCnt = D.validCount != null ? D.validCount : D.ghostCount;
 const ncCnt = D.notCountCount != null ? D.notCountCount : 0;
-const isNewPb = D.mode === 'new_pb';
-const targetLbl = isNewPb ? '本節新 PB' : '本節最快';
-const baseLbl = isNewPb ? '前 PB 基準' : '目前最快 PB';
-const pedalLbl = D.pedalSource === 'csv' ? 'CSV 逐圈踏板' : D.pedalSource === 'tc' ? '.tc 踏板備份' : '無踏板紀錄';
 const pbMs = D.allTimeBest ? D.allTimeBest.ms : D.best.ms;
 document.getElementById('title').textContent = `${D.trackName} — ${D.car}`;
-document.getElementById('subtitle').textContent = `${targetLbl} ${fmtLap(D.best.ms)} (${D.latestSessionLabel || D.best.date})  vs  ${baseLbl} ${fmtLap(D.prev.ms)} (${D.prev.date})  ·  有效 ${validCnt} 圈 · NOT COUNT ${ncCnt} 圈  ·  ${pedalLbl}`;
 document.getElementById('genTime').textContent = `產生時間：${D.generatedAt}`;
 document.getElementById('poolN').textContent = D.poolCount;
 
-const diffMs = (D.best.ms - D.prev.ms)/1000;
 const lz = D.zones[D.luckyZone], fz = D.zones[D.focusZone];
-document.getElementById('kpis').innerHTML = `
-  <div class="card card-ok"><div class="kpi-lbl">${targetLbl} (${D.latestSessionLabel || D.best.date})</div><div class="kpi-val mono ${diffMs<=0?'ok':'warn'}">${fmtLap(D.best.ms)}</div><div class="kpi-sub mono">S1 ${D.best.s1.toFixed(3)} · S2 ${D.best.s2.toFixed(3)} · S3 ${D.best.s3.toFixed(3)}</div></div>
-  <div class="card"><div class="kpi-lbl">${baseLbl} (${D.prev.date})</div><div class="kpi-val mono">${fmtLap(D.prev.ms)}</div><div class="kpi-sub mono">${targetLbl} vs 基準：<span class="${diffMs<=0?'ok':'err'}">${fmtD(diffMs)}</span> · 有效 ${validCnt} / 無效 ${ncCnt}</div></div>
-  <div class="card"><div class="kpi-lbl">各段理論最佳總和</div><div class="kpi-val mono" style="color:var(--c1)">${fmtSec(D.theo.total)}</div><div class="kpi-sub mono">距目前 PB 還有 <strong class="ok">${(pbMs/1000-D.theo.total).toFixed(3)}s</strong> 可撿回</div></div>
-  <div class="card card-warn"><div class="kpi-lbl">最不穩 / 偏運氣彎道</div><div class="kpi-val warn">${lz.short}</div><div class="kpi-sub mono">σ=${lz.std.toFixed(3)}s · 落差 ${lz.spread.toFixed(2)}s · 走線 ±${lz.latStdM.toFixed(1)}m</div></div>
-`;
 
-// -------- Interactive Session / Lap Selector vs PB --------
+// -------- Interactive Single-Session Lap Selector vs PB --------
 const lapMap = new Map();
 (D.lapCatalog || []).forEach(l => lapMap.set(l.id, l));
 const pbLap = lapMap.get(D.pbId) || null;
@@ -321,16 +450,20 @@ if (sessBadge) sessBadge.textContent = `本節：${D.latestSessionLabel || ''}`;
 let curSessIdx = D.defaultSessionIdx != null ? D.defaultSessionIdx : 0;
 let curLapId = D.defaultLapId != null ? D.defaultLapId : D.pbId;
 
-// Active telemetry buffers (swapped dynamically when user picks a lap)
+// Home link helper
+const isInSessionsDir = /\/sessions\//i.test(location.pathname.replace(/\\/g, '/'));
+const homeEl = document.getElementById('homeLink');
+if (homeEl) homeEl.href = isInSessionsDir ? '../../index.html' : '../index.html';
+
+// Active telemetry buffers
 let A_N = D.track.length;
 let A_tBest = D.tBest, A_tPrev = D.tPrev, A_sBest = D.sBest, A_sPrev = D.sPrev, A_delta = D.delta;
 let A_dRate = D.delta.map((_,i)=>{ const i0=Math.max(0,i-3), i1=Math.min(D.track.length-1,i+3); return (D.delta[i1]-D.delta[i0])/((i1-i0)/6); });
 let A_hasThr = D.hasTc, A_thr = D.thr, A_brk = D.brk;
 let A_lapEnd = D.best.ms / 1000;
-let A_targetLbl = '本節', A_baseLbl = 'PB基準';
+let A_targetLbl = '本節', A_baseLbl = 'PB';
 
-// Resample track array (length D.track.length) onto any target length M
-const sampleTrackN = (p, Nlen) => {
+const sampleTrackN = (p) => {
   const srcN = D.track.length, fp = Math.max(0, Math.min(1, p)) * (srcN - 1);
   const i = Math.floor(fp), i1 = Math.min(srcN - 1, i + 1), f = fp - i;
   return [lerp(D.track[i][0], D.track[i1][0], f), lerp(D.track[i][1], D.track[i1][1], f)];
@@ -348,12 +481,6 @@ const sampleTimePosLen = (ts, s) => {
   while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ts[m] <= s) lo = m; else hi = m; }
   return (lo + (s - ts[lo]) / (ts[hi] - ts[lo] || 1e-6)) / (len - 1);
 };
-
-// Session & home link helpers
-const isInSessionsDir = /\/sessions\//i.test(location.pathname.replace(/\\/g, '/'));
-const sessionHref = file => isInSessionsDir ? file : `sessions/${file}`;
-const homeEl = document.getElementById('homeLink');
-if (homeEl) homeEl.href = isInSessionsDir ? '../../index.html' : '../index.html';
 
 function populateLapSelect(sIdx, pickLapId) {
   const sess = (D.sessions || []).find(x => x.sessionIdx === sIdx);
@@ -375,13 +502,10 @@ function populateLapSelect(sIdx, pickLapId) {
     lapSel.appendChild(opt);
   });
   const chosen = laps.find(l => l.id === pickLapId) || (sess && laps.find(l => l.id === sess.bestLapId)) || laps[0];
-  if (chosen) {
-    lapSel.value = chosen.id;
-    curLapId = chosen.id;
-  }
+  if (chosen) { lapSel.value = chosen.id; curLapId = chosen.id; }
 }
 
-function renderActiveComparison(doScroll) {
+function renderActiveComparison() {
   const target = lapMap.get(curLapId);
   if (!target || !pbLap) return;
   const isTargetPb = (target.id === D.pbId);
@@ -389,67 +513,58 @@ function renderActiveComparison(doScroll) {
   const sess = (D.sessions || []).find(x => x.sessionIdx === target.sIdx);
   const isSessBest = sess && target.id === sess.bestLapId && target.valid;
 
-  A_targetLbl = isTargetPb ? '本節新PB' : (!target.valid ? '無效圈' : (isSessBest ? '本節最快' : '選定單圈'));
-  A_baseLbl = isTargetPb ? '前PB基準' : '目前最快 PB';
+  A_targetLbl = isTargetPb ? '新PB' : (!target.valid ? '無效圈' : (isSessBest ? '本節最快' : '選定圈'));
+  A_baseLbl = isTargetPb ? '前PB' : 'PB';
 
-  // Swap telemetry arrays
   const len = target.t.length;
   A_N = len;
-  A_tBest = target.t;
-  A_tPrev = base.t;
-  A_sBest = target.s;
-  A_sPrev = base.s;
+  A_tBest = target.t; A_tPrev = base.t;
+  A_sBest = target.s; A_sPrev = base.s;
   A_delta = target.t.map((v, i) => v - base.t[i]);
   A_dRate = A_delta.map((_, i) => {
     const i0 = Math.max(0, i - 2), i1 = Math.min(len - 1, i + 2);
     return (A_delta[i1] - A_delta[i0]) / ((i1 - i0) / 4);
   });
   A_hasThr = !!(target.hasP && target.thr && target.brk);
-  A_thr = target.thr || [];
-  A_brk = target.brk || [];
+  A_thr = target.thr || []; A_brk = target.brk || [];
   A_lapEnd = target.ms / 1000;
   lapSec = 0;
 
-  // Subtitle & KPIs
+  document.getElementById('hud2dTLbl').textContent = A_targetLbl;
+  document.getElementById('hud2dBLbl').textContent = A_baseLbl;
+
   const diffSec = (target.ms - base.ms) / 1000;
   const ncBadge = !target.valid ? ` · NOT COUNT (切灣 ${target.cuts} 次)` : '';
   const pSrc = A_hasThr ? 'CSV 逐圈踏板' : (target.id === D.defaultLapId && D.hasTc ? '.tc/CSV 踏板' : '無踏板紀錄');
-  document.getElementById('subtitle').textContent = `${A_targetLbl} ${fmtLap(target.ms)} (${target.date}${ncBadge})  vs  ${A_baseLbl} ${fmtLap(base.ms)} (${base.date})  ·  有效 ${validCnt} 圈 · NOT COUNT ${ncCnt} 圈  ·  ${pSrc}`;
+  document.getElementById('subtitle').textContent = `${A_targetLbl} ${fmtLap(target.ms)} (${target.date}${ncBadge}) vs ${A_baseLbl} ${fmtLap(base.ms)} · ${pSrc}`;
 
   document.getElementById('kpis').innerHTML = `
-    <div class="card ${!target.valid?'card-err':(diffSec<=0?'card-ok':'')}"><div class="kpi-lbl">${A_targetLbl} (${target.date})${!target.valid?' · NOT COUNT':''}</div><div class="kpi-val mono ${!target.valid?'err':(diffSec<=0?'ok':'warn')}">${fmtLap(target.ms)}</div><div class="kpi-sub mono">S1 ${target.s1.toFixed(3)} · S2 ${target.s2.toFixed(3)} · S3 ${target.s3.toFixed(3)}</div></div>
-    <div class="card"><div class="kpi-lbl">${A_baseLbl} (${base.date})</div><div class="kpi-val mono">${fmtLap(base.ms)}</div><div class="kpi-sub mono">差值：<span class="${diffSec<=0?'ok':'err'}">${fmtD(diffSec)}</span> · 有效 ${validCnt} / 無效 ${ncCnt}</div></div>
-    <div class="card"><div class="kpi-lbl">各段理論最佳總和</div><div class="kpi-val mono" style="color:var(--c1)">${fmtSec(D.theo.total)}</div><div class="kpi-sub mono">距目前 PB 還有 <strong class="ok">${(pbMs/1000-D.theo.total).toFixed(3)}s</strong> 可撿回</div></div>
-    <div class="card card-warn"><div class="kpi-lbl">最不穩 / 偏運氣彎道</div><div class="kpi-val warn">${lz.short}</div><div class="kpi-sub mono">σ=${lz.std.toFixed(3)}s · 落差 ${lz.spread.toFixed(2)}s · 走線 ±${lz.latStdM.toFixed(1)}m</div></div>
+    <div class="card ${!target.valid?'card-err':(diffSec<=0?'card-ok':'')}"><div class="kpi-lbl">${A_targetLbl} (${target.date})</div><div class="kpi-val mono ${!target.valid?'err':(diffSec<=0?'ok':'warn')}">${fmtLap(target.ms)}</div><div class="kpi-sub mono">S1 ${target.s1.toFixed(3)} · S2 ${target.s2.toFixed(3)} · S3 ${target.s3.toFixed(3)}</div></div>
+    <div class="card"><div class="kpi-lbl">${A_baseLbl} 基準 (${base.date})</div><div class="kpi-val mono">${fmtLap(base.ms)}</div><div class="kpi-sub mono">差值：<span class="${diffSec<=0?'ok':'err'}">${fmtD(diffSec)}</span> · 有效 ${validCnt} / 無效 ${ncCnt}</div></div>
+    <div class="card"><div class="kpi-lbl">各段理論最佳</div><div class="kpi-val mono" style="color:var(--c1)">${fmtSec(D.theo.total)}</div><div class="kpi-sub mono">距 PB 可撿回 <strong class="ok">${(pbMs/1000-D.theo.total).toFixed(3)}s</strong></div></div>
+    <div class="card card-warn"><div class="kpi-lbl">最不穩彎道</div><div class="kpi-val warn">${lz.short}</div><div class="kpi-sub mono">σ=${lz.std.toFixed(3)}s · 落差 ${lz.spread.toFixed(2)}s</div></div>
   `;
 
-  // Dynamic Tips for selected lap vs base
   const zStats = D.zones.map(z => {
     const dT = target.zt[z.id] - base.zt[z.id];
     const bSpd = target.zs[z.id], pSpd = base.zs[z.id];
     const bFrac = target.zf[z.id], pFrac = base.zf[z.id];
-    const latDiffM = (bFrac - pFrac) * z.width;
-    return { z, dT, bSpd, pSpd, bFrac, pFrac, latDiffM };
+    return { z, dT, bSpd, pSpd, bFrac, pFrac, latDiffM: (bFrac - pFrac) * z.width };
   });
   const tips = [];
-  if (!target.valid) {
-    tips.push(`【NOT COUNT 檢視中】此圈切灣/出界 ${target.cuts} 次，僅供你分析路線與煞車差異，嚴格排除於 PB、理論最佳與穩定度統計之外。`);
-  }
-  const worst2 = zStats.filter(x => x.z.dir !== 'S' && x.dT > 0.05).sort((a,b) => b.dT - a.dT).slice(0, 2);
-  worst2.forEach(x => {
+  if (!target.valid) tips.push(`【NOT COUNT】此圈切灣/出界 ${target.cuts} 次，僅供分析路線與煞車差異，已排除於 PB 與統計之外。`);
+  zStats.filter(x => x.z.dir !== 'S' && x.dT > 0.05).sort((a,b) => b.dT - a.dT).slice(0, 2).forEach(x => {
     let lh = '';
     if (Math.abs(x.latDiffM) >= 0.8) {
-      if (x.z.dir === 'L' && x.latDiffM > 0) lh = `，彎心離左內緣偏外 ${Math.abs(x.latDiffM).toFixed(1)}m（${Math.round(x.bFrac*100)}% vs ${Math.round(x.pFrac*100)}%）`;
-      else if (x.z.dir === 'R' && x.latDiffM < 0) lh = `，彎心離右內緣偏外 ${Math.abs(x.latDiffM).toFixed(1)}m（${Math.round(x.bFrac*100)}% vs ${Math.round(x.pFrac*100)}%）`;
-      else lh = `，走線差約 ${Math.abs(x.latDiffM).toFixed(1)}m`;
+      if (x.z.dir === 'L' && x.latDiffM > 0) lh = `，彎心偏離左內緣 ${Math.abs(x.latDiffM).toFixed(1)}m`;
+      else if (x.z.dir === 'R' && x.latDiffM < 0) lh = `，彎心偏離右內緣 ${Math.abs(x.latDiffM).toFixed(1)}m`;
+      else lh = `，走線差 ${Math.abs(x.latDiffM).toFixed(1)}m`;
     }
-    tips.push(`【優先修正】${x.z.name} 比 ${A_baseLbl} 慢了 ${fmtD(x.dT)}（彎心 ${x.bSpd.toFixed(1)} vs ${x.pSpd.toFixed(1)} km/h${lh}）。`);
+    tips.push(`【優先修正】${x.z.name} 慢了 ${fmtD(x.dT)}（彎心 ${x.bSpd.toFixed(1)} vs ${x.pSpd.toFixed(1)} km/h${lh}）。`);
   });
   const best1 = zStats.filter(x => x.z.dir !== 'S' && x.dT < -0.05).sort((a,b) => a.dT - b.dT)[0];
-  if (best1) {
-    tips.push(`【本圈亮點】${best1.z.name} 比 ${A_baseLbl} 快了 ${fmtD(best1.dT)}（彎心 ${best1.bSpd.toFixed(1)} vs ${best1.pSpd.toFixed(1)} km/h）。`);
-  }
-  tips.push(`【穩定度注意】${lz.name} 是近期波動最大彎道（標準差 σ=${lz.std.toFixed(3)}s、高低落差 ${lz.spread.toFixed(2)}s，彎心走線浮動 ±${lz.latStdM.toFixed(1)}m）。`);
+  if (best1) tips.push(`【本圈亮點】${best1.z.name} 比 ${A_baseLbl} 快了 ${fmtD(best1.dT)}（彎心 ${best1.bSpd.toFixed(1)} vs ${best1.pSpd.toFixed(1)} km/h）。`);
+  tips.push(`【穩定度注意】${lz.name} 波動最大（σ=${lz.std.toFixed(3)}s、落差 ${lz.spread.toFixed(2)}s、走線 ±${lz.latStdM.toFixed(1)}m）。`);
   const tipsEl = document.getElementById('tips');
   tipsEl.innerHTML = '';
   tips.forEach(t => {
@@ -460,12 +575,10 @@ function renderActiveComparison(doScroll) {
     tipsEl.appendChild(li);
   });
 
-  // Dynamic 15-Zone table
   const zRows = document.getElementById('zoneRows');
   zRows.innerHTML = '';
   zStats.forEach(x => {
-    const z = x.z;
-    const tr = document.createElement('tr'); tr.className = 'click';
+    const z = x.z, tr = document.createElement('tr'); tr.className = 'click';
     const dc = x.dT < -0.05 ? 'ok' : x.dT > 0.05 ? 'err' : 'muted';
     tr.innerHTML = `
       <td><strong>${z.name}</strong></td>
@@ -484,78 +597,36 @@ function renderActiveComparison(doScroll) {
     zRows.appendChild(tr);
   });
 
-  // Highlight active session & lap rows
-  document.querySelectorAll('#sessionRows tr').forEach(tr => tr.classList.toggle('row-active', Number(tr.dataset.sidx) === curSessIdx));
   document.querySelectorAll('#ghostRows tr, #notCountWrap tbody tr').forEach(tr => tr.classList.toggle('row-active', Number(tr.dataset.lapid) === curLapId));
-
   draw2d();
-  if (doScroll) window.scrollTo({top:0, behavior:'smooth'});
 }
 
-function selectSession(sIdx, doScroll) {
-  const sess = (D.sessions || []).find(x => x.sessionIdx === sIdx);
-  if (sess && sess.key !== D.sessionKey) {
-    location.href = sessionHref(sess.file);
-    return;
-  }
-  curSessIdx = sIdx;
-  populateLapSelect(sIdx, sess ? sess.bestLapId : null);
-  renderActiveComparison(doScroll);
-}
 function selectLap(lapId, doScroll) {
   const l = lapMap.get(lapId);
   if (!l) return;
   curSessIdx = l.sIdx;
   populateLapSelect(l.sIdx, l.id);
-  renderActiveComparison(doScroll);
+  renderActiveComparison();
+  if (doScroll) window.scrollTo({top:0,behavior:'smooth'});
 }
 
-lapSel.onchange = () => { curLapId = Number(lapSel.value); renderActiveComparison(false); };
+lapSel.onchange = () => { curLapId = Number(lapSel.value); renderActiveComparison(); };
 btnSessBest.onclick = () => {
   const sess = (D.sessions || []).find(x => x.sessionIdx === curSessIdx);
   if (sess) selectLap(sess.bestLapId, false);
 };
-
-// Sessions Summary Table (clickable!)
-const sessEl = document.getElementById('sessionRows');
-if (sessEl && D.sessions) {
-  D.sessions.forEach(s => {
-    const tr = document.createElement('tr');
-    tr.className = 'click';
-    tr.dataset.sidx = s.sessionIdx;
-    const tags = [];
-    if (s.isCurrent) tags.push('<span class="badge b-normal">目前檢視</span>');
-    if (s.isLatest) tags.push('<span class="badge b-tc">最新系列</span>');
-    if (s.hasPb) tags.push('<span class="badge b-strong">目前 PB</span>');
-    const gapTxt = s.validCount === 0 ? '—' : (s.hasPb ? 'PB' : fmtD(s.gapToPb));
-    const gapCls = s.hasPb ? 'ok' : (s.gapToPb < 0.25 ? 'warn' : 'muted');
-    tr.innerHTML = `
-      <td class="mono">${s.label}</td>
-      <td>${tags.join(' ') || '<span class="badge b-normal">歷史</span>'}</td>
-      <td class="r mono">${s.validCount} / <span class="${s.notCountCount>0?'err':'muted'}">${s.notCountCount}</span></td>
-      <td class="r mono ${s.hasPb?'ok':''}"><strong>${s.validCount>0?fmtLap(s.bestMs):'—'}</strong></td>
-      <td class="r mono ${gapCls}">${gapTxt}</td>
-      <td class="r mono">${s.validCount>0?s.bestS1.toFixed(3):'—'}</td>
-      <td class="r mono">${s.validCount>0?s.bestS2.toFixed(3):'—'}</td>
-      <td class="r mono">${s.validCount>0?s.bestS3.toFixed(3):'—'}</td>
-      <td class="r mono muted">${s.validCount>0?fmtLap(s.avgMs):'—'}</td>`;
-    tr.onclick = () => selectSession(s.sessionIdx, true);
-    sessEl.appendChild(tr);
-  });
-}
 
 // Stability bars
 const stabEl = document.getElementById('stabBars');
 const maxStd = Math.max(0.25, ...D.zones.filter(z=>z.dir!=='S').map(z=>z.std));
 D.zones.filter(z=>z.dir!=='S').sort((a,b)=>b.std-a.std).forEach(z => {
   const col = z.badge==='lucky' ? 'var(--warn)' : z.badge==='weak' ? 'var(--err)' : z.badge==='strong' ? 'var(--ok)' : 'var(--muted)';
-  const row = document.createElement('div');
-  row.className = 'sbar-row';
+  const row = document.createElement('div'); row.className = 'sbar-row';
   row.innerHTML = `<span class="mono">${z.short}</span><div class="sbar-track"><div class="sbar-fill" style="width:${Math.min(100,z.std/maxStd*100)}%;background:${col}"></div></div><span class="mono r">σ ${z.std.toFixed(3)}</span><span class="badge b-${z.badge}" style="text-align:center">${z.badgeText}</span>`;
   stabEl.appendChild(row);
 });
 
-// Valid lap history table (clickable!)
+// Valid laps table
 const srcBadge = src => {
   if (src === 'ghost+csv') return '<span class="badge b-csv">Ghost+CSV</span>';
   if (src === 'csv') return '<span class="badge b-csv">CSV</span>';
@@ -570,222 +641,319 @@ D.allGhosts.forEach(g => {
   gRows.appendChild(tr);
 });
 
-// NOT COUNT / invalid laps table (clickable!)
+// NOT COUNT table
 const ncWrap = document.getElementById('notCountWrap');
 const ncList = D.notCountLaps || [];
 if (ncList.length === 0) {
-  ncWrap.innerHTML = '<div class="empty-note">目前尚無 NOT COUNT / 失敗圈紀錄。下次進遊戲確認 <strong>GhostToggle</strong> 視窗的 <code>Log every lap (incl. NOT COUNT)</code> 已勾選，系統就會自動把每一圈（含切灣失敗圈）存成 20Hz CSV 並隔離於此。</div>';
+  ncWrap.innerHTML = '<div class="empty-note">本節沒有 NOT COUNT 失敗圈紀錄。</div>';
 } else {
   const rows = ncList.map(g => {
     const dc = g.deltaVsBest < 0 ? 'warn' : 'muted';
     const clk = lapMap.has(g.lapId) ? ` class="click" data-lapid="${g.lapId}"` : '';
-    return `<tr${clk}>
-      <td class="mono muted">${g.date}</td>
-      <td><span class="badge b-notcount">NOT COUNT</span></td>
-      <td class="r mono err">${g.cuts || 0} 次</td>
-      <td class="mono">${g.file}</td>
-      <td class="r mono"><strong>${fmtLap(g.ms)}</strong></td>
-      <td class="r mono ${dc}">${fmtD(g.deltaVsBest)}</td>
-      <td class="r mono">${g.s1.toFixed(3)}</td>
-      <td class="r mono">${g.s2.toFixed(3)}</td>
-      <td class="r mono">${g.s3.toFixed(3)}</td>
-    </tr>`;
+    return `<tr${clk}><td class="mono muted">${g.date}</td><td><span class="badge b-notcount">NOT COUNT</span></td><td class="r mono err">${g.cuts||0} 次</td><td class="mono">${g.file}</td><td class="r mono"><strong>${fmtLap(g.ms)}</strong></td><td class="r mono ${dc}">${fmtD(g.deltaVsBest)}</td><td class="r mono">${g.s1.toFixed(3)}</td><td class="r mono">${g.s2.toFixed(3)}</td><td class="r mono">${g.s3.toFixed(3)}</td></tr>`;
   }).join('');
-  ncWrap.innerHTML = `<div class="scroll-x"><table>
-    <thead><tr><th>時間</th><th>狀態</th><th class="r mono">切灣/出界</th><th>檔名</th><th class="r mono">總時間</th><th class="r mono">距最佳</th><th class="r mono">S1</th><th class="r mono">S2</th><th class="r mono">S3</th></tr></thead>
-    <tbody>${rows}</tbody>
-  </table></div>`;
-  ncWrap.querySelectorAll('tbody tr.click').forEach(tr => {
-    tr.onclick = () => selectLap(Number(tr.dataset.lapid), true);
-  });
+  ncWrap.innerHTML = `<div class="scroll-x"><table><thead><tr><th>時間</th><th>狀態</th><th class="r mono">切灣</th><th>檔名</th><th class="r mono">總時間</th><th class="r mono">距最佳</th><th class="r mono">S1</th><th class="r mono">S2</th><th class="r mono">S3</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  ncWrap.querySelectorAll('tbody tr.click').forEach(tr => { tr.onclick = () => selectLap(Number(tr.dataset.lapid), true); });
 }
 
-// -------- 2D Animation --------
+// -------- 2D Animation & Telemetry --------
 const N = D.track.length;
-const dRate = D.delta.map((_,i)=>{ const i0=Math.max(0,i-3), i1=Math.min(N-1,i+3); return (D.delta[i1]-D.delta[i0])/((i1-i0)/6); });
 let minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
 for (const p of D.track) { if(p[0]<minX)minX=p[0]; if(p[0]>maxX)maxX=p[0]; if(p[1]<minZ)minZ=p[1]; if(p[1]>maxZ)maxZ=p[1]; }
-const sampleTimePos = (ts, s) => { if(s<=ts[0])return 0; if(s>=ts[N-1])return 1; let lo=0,hi=N-1; while(hi-lo>1){const m=(lo+hi)>>1; if(ts[m]<=s)lo=m; else hi=m;} return (lo+(s-ts[lo])/(ts[hi]-ts[lo]||1e-6))/(N-1); };
-const sampleArr = (a, p) => { const fp=Math.max(0,Math.min(1,p))*(N-1), i=Math.floor(fp), i1=Math.min(N-1,i+1); return lerp(a[i],a[i1],fp-i); };
 const sampleTrk = p => { const fp=Math.max(0,Math.min(1,p))*(N-1), i=Math.floor(fp), i1=Math.min(N-1,i+1), f=fp-i; return [lerp(D.track[i][0],D.track[i1][0],f), lerp(D.track[i][1],D.track[i1][1],f)]; };
 const setup = c => { const dpr=window.devicePixelRatio||1, r=c.getBoundingClientRect(); if(c.width!==Math.round(r.width*dpr)||c.height!==Math.round(r.height*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);} const x=c.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); return {ctx:x,w:r.width,h:r.height}; };
 
 let lapSec=0, play2d=true, spdIdx=1, lastTs=null;
 const SPEEDS=[1,2,4,8];
 const m2=document.getElementById('map2d'), teC=document.getElementById('tele'), s2=document.getElementById('scrub2d');
+
 function draw2d() {
-  const ok=getCSS('--ok','#22c55e'), err=getCSS('--err','#ef4444'), c1=getCSS('--c1','#38bdf8'), fg=getCSS('--fg','#e6ebf2'), muted=getCSS('--muted','#94a0b2'), border=getCSS('--border','#28303d');
+  const ok=getCSS('--ok','#30d158'), err=getCSS('--err','#ff453a'), c1=getCSS('--c1','#64d2ff'), fg=getCSS('--fg','#f5f5f7'), muted=getCSS('--muted','#98989d'), bg=getCSS('--canvas-bg','#111317'), asp=getCSS('--asphalt','#2b2f36');
   const pB=sampleTimePosLen(A_tBest,lapSec), pP=sampleTimePosLen(A_tPrev,lapSec);
   const {ctx,w,h}=setup(m2); ctx.clearRect(0,0,w,h);
-  const pad=24, sc=Math.min((w-pad*2)/(maxX-minX),(h-pad*2-14)/(maxZ-minZ));
-  const ox=(w-(maxX-minX)*sc)/2-minX*sc, oy=16+(h-pad*2-14-(maxZ-minZ)*sc)/2-minZ*sc;
+  const padX=26, padTop=50, padBot=18;
+  const sc=Math.min((w-padX*2)/(maxX-minX),(h-padTop-padBot)/(maxZ-minZ));
+  const ox=(w-(maxX-minX)*sc)/2-minX*sc, oy=padTop+(h-padTop-padBot-(maxZ-minZ)*sc)/2-minZ*sc;
   const toXY=pt=>[pt[0]*sc+ox, pt[1]*sc+oy];
+
   ctx.lineCap='round'; ctx.lineJoin='round';
-  ctx.beginPath(); D.track.forEach((pt,i)=>{const [x,y]=toXY(pt); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.strokeStyle=border; ctx.lineWidth=9; ctx.stroke();
+  ctx.beginPath(); D.track.forEach((pt,i)=>{const [x,y]=toXY(pt); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.strokeStyle=asp; ctx.lineWidth=11; ctx.stroke();
   ctx.lineWidth=5;
   for(let i=0;i<A_N-1;i++){
     const [x1,y1]=toXY(sampleTrackN(i/(A_N-1))), [x2,y2]=toXY(sampleTrackN((i+1)/(A_N-1))), r=A_dRate[i];
     ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
-    ctx.strokeStyle=r<-0.03?ok:r>0.03?err:muted; ctx.globalAlpha=Math.abs(r)>0.03?0.85:0.4; ctx.stroke();
+    ctx.strokeStyle=r<-0.03?ok:r>0.03?err:muted; ctx.globalAlpha=Math.abs(r)>0.03?0.9:0.35; ctx.stroke();
   }
   ctx.globalAlpha=1;
-  // Draw ALL corner numbers nudged outward from track centroid
-  const cxM = w * 0.5, cyM = h * 0.5;
-  ctx.font = '600 11px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+  // ALL corner labels pushed outward
+  const cxM = w * 0.5, cyM = padTop + (h - padTop - padBot) * 0.5;
+  ctx.font = '600 10.5px -apple-system, system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   D.zones.filter(z => z.dir !== 'S').forEach(z => {
     const [lx, ly] = toXY(sampleTrk(z.apexP));
     const dx = lx - cxM, dy = ly - cyM, dl = Math.hypot(dx, dy) || 1;
     const isSel = (typeof c3dZoneId !== 'undefined' && z.id === c3dZoneId);
-    const push = 13;
-    const tx = Math.max(22, Math.min(w - 22, lx + (dx / dl) * push));
-    const ty = Math.max(12, Math.min(h - 10, ly + (dy / dl) * push));
-    ctx.strokeStyle = getCSS('--bg', '#0f1217'); ctx.lineWidth = 3;
-    ctx.strokeText(z.short, tx, ty);
-    ctx.fillStyle = z.id === D.focusZone ? err : z.id === D.luckyZone ? '#f59e0b' : (isSel ? c1 : muted);
+    const tx = Math.max(22, Math.min(w - 22, lx + (dx / dl) * 14));
+    const ty = Math.max(padTop - 2, Math.min(h - 10, ly + (dy / dl) * 14));
+    ctx.strokeStyle = bg; ctx.lineWidth = 3.2; ctx.strokeText(z.short, tx, ty);
+    ctx.fillStyle = z.id === D.focusZone ? err : z.id === D.luckyZone ? '#ff9f0a' : (isSel ? c1 : muted);
     ctx.fillText(z.short, tx, ty);
   });
-  // Highlight selected 3D corner apex dot on 2D map
-  if (typeof c3dZoneId !== 'undefined') {
-    const sz = D.zones[c3dZoneId];
-    if (sz) {
-      const [sx0, sy0] = toXY(sampleTrk(sz.apexP));
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(sx0, sy0, 4.5, 0, Math.PI * 2); ctx.stroke();
-    }
+  if (typeof c3dZoneId !== 'undefined' && D.zones[c3dZoneId]) {
+    const [sx0, sy0] = toXY(sampleTrk(D.zones[c3dZoneId].apexP));
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(sx0, sy0, 5, 0, Math.PI * 2); ctx.stroke();
   }
-  const [px0,py0]=toXY(sampleTrk(pP)),[bx0,by0]=toXY(sampleTrk(pB));
-  ctx.fillStyle=c1; ctx.beginPath(); ctx.arc(px0,py0,5.5,0,Math.PI*2); ctx.fill(); ctx.strokeStyle=fg; ctx.lineWidth=1.5; ctx.stroke();
-  ctx.fillStyle=ok; ctx.beginPath(); ctx.arc(bx0,by0,6.5,0,Math.PI*2); ctx.fill(); ctx.strokeStyle=fg; ctx.lineWidth=1.5; ctx.stroke();
 
+  const [px0,py0]=toXY(sampleTrk(pP)), [bx0,by0]=toXY(sampleTrk(pB));
+  ctx.fillStyle=c1; ctx.beginPath(); ctx.arc(px0,py0,5.5,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.fillStyle=ok; ctx.beginPath(); ctx.arc(bx0,by0,6.8,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=1.6; ctx.stroke();
+
+  // Digital Racing HUD update
   const dv=sampleArrLen(A_delta,pB);
-  document.getElementById('hud2d').innerHTML = `<span style="color:${ok}">${A_targetLbl} ${sampleArrLen(A_sBest,pB).toFixed(1)}</span> · <span style="color:${c1}">${A_baseLbl} ${sampleArrLen(A_sPrev,pB).toFixed(1)}</span> · <span style="color:${dv>0.03?err:dv<-0.03?ok:fg}">${fmtD(dv)}</span>`;
+  document.getElementById('hud2dBSpd').textContent = Math.round(sampleArrLen(A_sBest,pB));
+  document.getElementById('hud2dPSpd').textContent = Math.round(sampleArrLen(A_sPrev,pB));
+  const dEl = document.getElementById('hud2dDelta');
+  dEl.textContent = fmtD(dv);
+  dEl.style.color = dv > 0.03 ? err : dv < -0.03 ? ok : fg;
+  const pMini = document.getElementById('hud2dPedals');
+  if (A_hasThr) {
+    pMini.style.display = 'flex';
+    document.getElementById('pmThr').style.height = `${Math.round(sampleArrLen(A_thr,pB)*100)}%`;
+    document.getElementById('pmBrk').style.height = `${Math.round(sampleArrLen(A_brk,pB)*100)}%`;
+  } else {
+    pMini.style.display = 'none';
+  }
   document.getElementById('distLbl').textContent = `${Math.round(pB*D.trackLen)}m`;
   document.getElementById('timeLbl').textContent = `${lapSec.toFixed(2)}s`;
   s2.value = Math.round(pB*1000);
 
-  // Telemetry curves
+  // Telemetry chart with gradient fills
   const t=setup(teC), ec=t.ctx, ew=t.w, eh=t.h; ec.clearRect(0,0,ew,eh);
   const padL=36, padR=8, px=p=>padL+p*(ew-padL-padR);
-  ec.fillStyle=border; ec.globalAlpha=0.25; ec.fillRect(px(D.s1EndPos),0,px(D.s2EndPos)-px(D.s1EndPos),eh); ec.globalAlpha=1;
-  const sy=s=>66-((s-50)/115)*60-2;
-  ec.font='11px monospace'; ec.fillStyle=muted; ec.textAlign='right'; ec.fillText('150',padL-4,sy(150)+4); ec.fillText('60',padL-4,sy(60)+4);
+  ec.fillStyle=muted; ec.globalAlpha=0.08; ec.fillRect(px(D.s1EndPos),0,px(D.s2EndPos)-px(D.s1EndPos),eh); ec.globalAlpha=1;
+  const sy=s=>68-((s-50)/115)*60-2;
+  ec.font='10.5px ui-monospace, monospace'; ec.fillStyle=muted; ec.textAlign='right'; ec.fillText('150',padL-4,sy(150)+4); ec.fillText('60',padL-4,sy(60)+4);
   ec.beginPath(); A_sPrev.forEach((s,i)=>{const x=px(i/(A_N-1)),y=sy(s); i?ec.lineTo(x,y):ec.moveTo(x,y);}); ec.strokeStyle=c1; ec.lineWidth=1.4; ec.stroke();
-  ec.beginPath(); A_sBest.forEach((s,i)=>{const x=px(i/(A_N-1)),y=sy(s); i?ec.lineTo(x,y):ec.moveTo(x,y);}); ec.strokeStyle=ok; ec.lineWidth=1.6; ec.stroke();
+  // Speed gradient under target line
+  const sg = ec.createLinearGradient(0, 0, 0, 70);
+  sg.addColorStop(0, 'rgba(48,209,88,0.28)'); sg.addColorStop(1, 'rgba(48,209,88,0.0)');
+  ec.beginPath(); A_sBest.forEach((s,i)=>{const x=px(i/(A_N-1)),y=sy(s); i?ec.lineTo(x,y):ec.moveTo(x,y);});
+  ec.lineTo(px(1),68); ec.lineTo(px(0),68); ec.closePath(); ec.fillStyle=sg; ec.fill();
+  ec.beginPath(); A_sBest.forEach((s,i)=>{const x=px(i/(A_N-1)),y=sy(s); i?ec.lineTo(x,y):ec.moveTo(x,y);}); ec.strokeStyle=ok; ec.lineWidth=1.8; ec.stroke();
+
   const minD=Math.min(-0.3,...A_delta)-0.05, maxD=Math.max(0.3,...A_delta)+0.05, dy=d=>122-((d-minD)/(maxD-minD))*44;
-  ec.strokeStyle=border; ec.beginPath(); ec.moveTo(padL,dy(0)); ec.lineTo(ew-padR,dy(0)); ec.stroke();
+  ec.strokeStyle=getCSS('--border','rgba(255,255,255,.15)'); ec.beginPath(); ec.moveTo(padL,dy(0)); ec.lineTo(ew-padR,dy(0)); ec.stroke();
   ec.fillStyle=muted; ec.fillText('0',padL-4,dy(0)+4);
-  ec.beginPath(); A_delta.forEach((d,i)=>{const x=px(i/(A_N-1)),y=dy(d); i?ec.lineTo(x,y):ec.moveTo(x,y);}); ec.strokeStyle=fg; ec.lineWidth=1.5; ec.stroke();
+  ec.beginPath(); ec.moveTo(px(0),dy(0)); A_delta.forEach((d,i)=>ec.lineTo(px(i/(A_N-1)),dy(Math.min(0,d)))); ec.lineTo(px(1),dy(0)); ec.closePath(); ec.fillStyle=ok; ec.globalAlpha=0.22; ec.fill();
+  ec.beginPath(); ec.moveTo(px(0),dy(0)); A_delta.forEach((d,i)=>ec.lineTo(px(i/(A_N-1)),dy(Math.max(0,d)))); ec.lineTo(px(1),dy(0)); ec.closePath(); ec.fillStyle=err; ec.globalAlpha=0.22; ec.fill(); ec.globalAlpha=1;
+  ec.beginPath(); A_delta.forEach((d,i)=>{const x=px(i/(A_N-1)),y=dy(d); i?ec.lineTo(x,y):ec.moveTo(x,y);}); ec.strokeStyle=fg; ec.lineWidth=1.4; ec.stroke();
   if (A_hasThr) {
-    ec.beginPath(); A_brk.forEach((v,i)=>{const x=px(i/(A_brk.length-1)),y=eh-2-v*20; i?ec.lineTo(x,y):ec.moveTo(x,y);}); ec.strokeStyle=err; ec.globalAlpha=0.55; ec.lineWidth=1; ec.stroke(); ec.globalAlpha=1;
-    ec.beginPath(); A_thr.forEach((v,i)=>{const x=px(i/(A_thr.length-1)),y=eh-2-v*20; i?ec.lineTo(x,y):ec.moveTo(x,y);}); ec.strokeStyle=ok; ec.globalAlpha=0.4; ec.lineWidth=1; ec.stroke(); ec.globalAlpha=1;
-  } else {
-    ec.font='10px system-ui'; ec.fillStyle=muted; ec.textAlign='right'; ec.fillText('此圈無踏板紀錄 (.tc/CSV)', ew-padR, eh-5);
+    ec.beginPath(); A_brk.forEach((v,i)=>{const x=px(i/(A_brk.length-1)),y=eh-2-v*20; i?ec.lineTo(x,y):ec.moveTo(x,y);}); ec.strokeStyle=err; ec.globalAlpha=0.6; ec.lineWidth=1.1; ec.stroke(); ec.globalAlpha=1;
+    ec.beginPath(); A_thr.forEach((v,i)=>{const x=px(i/(A_thr.length-1)),y=eh-2-v*20; i?ec.lineTo(x,y):ec.moveTo(x,y);}); ec.strokeStyle=ok; ec.globalAlpha=0.45; ec.lineWidth=1.1; ec.stroke(); ec.globalAlpha=1;
   }
-  ec.strokeStyle=fg; ec.lineWidth=1.5; ec.globalAlpha=0.7; ec.beginPath(); ec.moveTo(px(pB),0); ec.lineTo(px(pB),eh); ec.stroke(); ec.globalAlpha=1;
+  ec.strokeStyle=fg; ec.lineWidth=1.5; ec.globalAlpha=0.75; ec.beginPath(); ec.moveTo(px(pB),0); ec.lineTo(px(pB),eh); ec.stroke(); ec.globalAlpha=1;
 }
 
-// -------- 3D Corner Viewer (pick ANY corner!) --------
+// -------- Enhanced Realistic 3D Corner Viewer --------
 const T3 = D.track3d;
 const c3dSel = document.getElementById('c3dSel');
 const c3El = document.getElementById('c3d'), s3 = document.getElementById('scrub3d');
 let c3dZoneId = T3 ? T3.defaultZone : D.focusZone;
-let C3 = { zoneId: c3dZoneId, pMin: 0, pMax: 0.1, apexP: 0.05, edgeL: [], edgeR: [], cPos: [], bestPos: [], bestPts: [], bestSpd: [], prevPos: [], prevPts: [], prevSpd: [] };
-let camMode = 'apex', yaw = -2.2, pitch = 0.55, dist3 = 86, elev = 3, cur3 = 0.05, play3 = true;
+let C3 = { zoneId: c3dZoneId, pMin: 0, pMax: 0.1, apexP: 0.05, dir: 'R', edgeL: [], edgeR: [], cPos: [], bestPos: [], bestPts: [], bestSpd: [], prevPos: [], prevPts: [], prevSpd: [] };
+let camMode = 'apex', yaw = -2.2, pitch = 0.52, dist3 = 84, elev = 3, cur3 = 0.05, play3 = true;
 
-// Populate 3D corner dropdown with all corners
 D.zones.filter(z => z.dir !== 'S').forEach(z => {
-  const opt = document.createElement('option');
-  opt.value = z.id;
+  const opt = document.createElement('option'); opt.value = z.id;
   const tag = z.id === D.focusZone ? ' ★重點' : (z.id === D.luckyZone ? ' !不穩' : '');
   opt.textContent = `${z.short} (${fmtD(z.dBP)})${tag}`;
   c3dSel.appendChild(opt);
 });
 
+const interpPt=(pa,pts,p)=>{ if(!pa.length)return [0,0,0]; if(p<=pa[0])return pts[0]; if(p>=pa[pa.length-1])return pts[pts.length-1]; let lo=0,hi=pa.length-1; while(hi-lo>1){const m=(lo+hi)>>1; if(pa[m]<=p)lo=m; else hi=m;} const t=(p-pa[lo])/(pa[hi]-pa[lo]||1e-6); return [lerp(pts[lo][0],pts[hi][0],t),lerp(pts[lo][1],pts[hi][1],t),lerp(pts[lo][2],pts[hi][2],t)]; };
+const interpN=(pa,va,p)=>{ if(!pa.length)return 0; if(p<=pa[0])return va[0]; if(p>=pa[pa.length-1])return va[va.length-1]; let lo=0,hi=pa.length-1; while(hi-lo>1){const m=(lo+hi)>>1; if(pa[m]<=p)lo=m; else hi=m;} const t=(p-pa[lo])/(pa[hi]-pa[lo]||1e-6); return lerp(va[lo],va[hi],t); };
+
 function setCorner3d(zId) {
   if (!T3) return;
-  const z = D.zones[zId];
-  if (!z) return;
-  c3dZoneId = zId;
-  c3dSel.value = zId;
-  const pMin = Math.max(0.0, z.p0 - 0.020);
-  const pMax = Math.min(1.0, z.p1 + 0.020);
+  const z = D.zones[zId]; if (!z) return;
+  c3dZoneId = zId; c3dSel.value = zId;
+  const pMin = Math.max(0.0, z.p0 - 0.022), pMax = Math.min(1.0, z.p1 + 0.022);
   const idxs = [];
-  for (let i = 0; i < T3.cPos.length; i++) {
-    if (T3.cPos[i] >= pMin && T3.cPos[i] <= pMax) idxs.push(i);
-  }
+  for (let i = 0; i < T3.cPos.length; i++) if (T3.cPos[i] >= pMin && T3.cPos[i] <= pMax) idxs.push(i);
   if (idxs.length < 3) return;
-  let ox = 0, oy = 0, oz = 0;
-  idxs.forEach(i => {
-    ox += (T3.edgeL[i][0] + T3.edgeR[i][0]) * 0.5;
-    oy += (T3.edgeL[i][1] + T3.edgeR[i][1]) * 0.5;
-    oz += (T3.edgeL[i][2] + T3.edgeR[i][2]) * 0.5;
-  });
+  let ox=0, oy=0, oz=0;
+  idxs.forEach(i => { ox += (T3.edgeL[i][0]+T3.edgeR[i][0])*0.5; oy += (T3.edgeL[i][1]+T3.edgeR[i][1])*0.5; oz += (T3.edgeL[i][2]+T3.edgeR[i][2])*0.5; });
   ox /= idxs.length; oy /= idxs.length; oz /= idxs.length;
-  const sub = p => [p[0] - ox, p[1] - oy, p[2] - oz];
+  const sub = p => [p[0]-ox, p[1]-oy, p[2]-oz];
   C3 = {
-    zoneId: zId, pMin: T3.cPos[idxs[0]], pMax: T3.cPos[idxs[idxs.length - 1]], apexP: z.apexP,
+    zoneId: zId, pMin: T3.cPos[idxs[0]], pMax: T3.cPos[idxs[idxs.length-1]], apexP: z.apexP, dir: z.dir,
     cPos: idxs.map(i => T3.cPos[i]),
-    edgeL: idxs.map(i => sub(T3.edgeL[i])),
-    edgeR: idxs.map(i => sub(T3.edgeR[i])),
-    bestPos: idxs.map(i => T3.cPos[i]),
-    bestPts: idxs.map(i => sub(T3.bestPts[i])),
-    bestSpd: idxs.map(i => T3.bestSpd[i]),
-    prevPos: idxs.map(i => T3.cPos[i]),
-    prevPts: idxs.map(i => sub(T3.prevPts[i])),
-    prevSpd: idxs.map(i => T3.prevSpd[i])
+    edgeL: idxs.map(i => sub(T3.edgeL[i])), edgeR: idxs.map(i => sub(T3.edgeR[i])),
+    bestPos: idxs.map(i => T3.cPos[i]), bestPts: idxs.map(i => sub(T3.bestPts[i])), bestSpd: idxs.map(i => T3.bestSpd[i]),
+    prevPos: idxs.map(i => T3.cPos[i]), prevPts: idxs.map(i => sub(T3.prevPts[i])), prevSpd: idxs.map(i => T3.prevSpd[i])
   };
   cur3 = Math.max(C3.pMin, Math.min(C3.pMax, z.apexP));
   document.getElementById('c3dTitle').textContent = `3D 走線：${z.short}`;
-  draw3d();
-  draw2d();
+  draw3d(); draw2d();
 }
 c3dSel.onchange = () => setCorner3d(Number(c3dSel.value));
-const interpPt=(pa,pts,p)=>{ if(p<=pa[0])return pts[0]; if(p>=pa[pa.length-1])return pts[pts.length-1]; let lo=0,hi=pa.length-1; while(hi-lo>1){const m=(lo+hi)>>1; if(pa[m]<=p)lo=m; else hi=m;} const t=(p-pa[lo])/(pa[hi]-pa[lo]||1e-6); return [lerp(pts[lo][0],pts[hi][0],t),lerp(pts[lo][1],pts[hi][1],t),lerp(pts[lo][2],pts[hi][2],t)]; };
-const interpN=(pa,va,p)=>{ if(p<=pa[0])return va[0]; if(p>=pa[pa.length-1])return va[va.length-1]; let lo=0,hi=pa.length-1; while(hi-lo>1){const m=(lo+hi)>>1; if(pa[m]<=p)lo=m; else hi=m;} const t=(p-pa[lo])/(pa[hi]-pa[lo]||1e-6); return lerp(va[lo],va[hi],t); };
 
 function draw3d() {
-  const ok=getCSS('--ok','#22c55e'), err=getCSS('--err','#ef4444'), c1=getCSS('--c1','#38bdf8'), asp=getCSS('--asphalt','#242933'), asp2=getCSS('--asphalt2','#2a303b');
-  const {ctx,w,h}=setup(c3El); ctx.clearRect(0,0,w,h);
+  if (!C3.edgeL.length) return;
+  const ok=getCSS('--ok','#30d158'), err=getCSS('--err','#ff453a'), c1=getCSS('--c1','#64d2ff');
+  const asp=getCSS('--asphalt','#2b2f36'), asp2=getCSS('--asphalt2','#323740');
+  const grass=getCSS('--grass','#1c2c1f'), grass2=getCSS('--grass2','#18251a');
+  const skyT=getCSS('--sky-top','#0b1220'), skyB=getCSS('--sky-bot','#1a2433');
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+  const {ctx,w,h}=setup(c3El);
+  // Sky / atmosphere gradient backdrop
+  const sg = ctx.createLinearGradient(0, 0, 0, h);
+  sg.addColorStop(0, skyT); sg.addColorStop(0.55, skyB); sg.addColorStop(1, grass2);
+  ctx.fillStyle = sg; ctx.fillRect(0, 0, w, h);
+
   let tgt=[0,0,0], cy=yaw, cp=pitch, cd=dist3;
   if(camMode==='chase' && C3.bestPts.length>2){
     const p0=interpPt(C3.bestPos,C3.bestPts,cur3), p1=interpPt(C3.bestPos,C3.bestPts,Math.min(C3.pMax,cur3+0.006));
-    tgt=[p0[0],p0[1]*elev+1,p0[2]]; cy=Math.atan2(p1[2]-p0[2],p1[0]-p0[0])+Math.PI; cp=0.3; cd=30;
+    tgt=[p0[0],p0[1]*elev+1,p0[2]]; cy=Math.atan2(p1[2]-p0[2],p1[0]-p0[0])+Math.PI; cp=0.28; cd=28;
   }
   const eye=[tgt[0]+Math.cos(cp)*Math.cos(cy)*cd, tgt[1]+Math.sin(cp)*cd, tgt[2]+Math.cos(cp)*Math.sin(cy)*cd];
   let fx=tgt[0]-eye[0], fy=tgt[1]-eye[1], fz0=tgt[2]-eye[2], fl=Math.hypot(fx,fy,fz0)||1; fx/=fl; fy/=fl; fz0/=fl;
   let rx=-fz0, ry=0, rz=fx, rl=Math.hypot(rx,rz)||1; rx/=rl; rz/=rl;
-  const ux=ry*fz0-rz*fy, uy=rz*fx-rx*fz0, uz=rx*fy-ry*fx, fov=Math.min(w,h)*1.1;
-  const proj=pt=>{ const dx=pt[0]-eye[0],dy=pt[1]*elev-eye[1],dz=pt[2]-eye[2],cz=dx*fx+dy*fy+dz*fz0; if(cz<1)return null; return [w/2+((dx*rx+dz*rz)/cz)*fov, h/2-((dx*ux+dy*uy+dz*uz)/cz)*fov, cz]; };
+  const ux=ry*fz0-rz*fy, uy=rz*fx-rx*fz0, uz=rx*fy-ry*fx, fov=Math.min(w,h)*1.12;
+  const proj=pt=>{ const dx=pt[0]-eye[0],dy=pt[1]*elev-eye[1],dz=pt[2]-eye[2],cz=dx*fx+dy*fy+dz*fz0; if(cz<1.1)return null; return [w/2+((dx*rx+dz*rz)/cz)*fov, h/2-((dx*ux+dy*uy+dz*uz)/cz)*fov, cz]; };
 
-  const quads=[];
-  for(let i=0;i<C3.edgeL.length-1;i++){
-    const a=proj(C3.edgeL[i]),b=proj(C3.edgeR[i]),c=proj(C3.edgeR[i+1]),d=proj(C3.edgeL[i+1]);
-    if(!a||!b||!c||!d) continue; quads.push({i,a,b,c,d,z:(a[2]+b[2]+c[2]+d[2])/4});
+  // Extend runoff grass apron outward from road edges
+  const extendEdge = (eA, eB, meters) => {
+    const dx = eA[0]-eB[0], dz = eA[2]-eB[2], l = Math.hypot(dx, dz) || 1;
+    return [eA[0] + (dx/l)*meters, eA[1] - 0.08, eA[2] + (dz/l)*meters];
+  };
+
+  // Painter sort for grass aprons + asphalt quads
+  const quads = [];
+  for (let i = 0; i < C3.edgeL.length - 1; i++) {
+    const l0 = C3.edgeL[i], r0 = C3.edgeR[i], l1 = C3.edgeL[i+1], r1 = C3.edgeR[i+1];
+    const gL0 = extendEdge(l0, r0, 14), gR0 = extendEdge(r0, l0, 14);
+    const gL1 = extendEdge(l1, r1, 14), gR1 = extendEdge(r1, l1, 14);
+    const a=proj(l0), b=proj(r0), c=proj(r1), d=proj(l1);
+    const ga=proj(gL0), gb=proj(gR0), gc=proj(gR1), gd=proj(gL1);
+    if (!a||!b||!c||!d) continue;
+    const pMid = C3.cPos[i];
+    const slope = (l1[1] - l0[1]);
+    quads.push({ i, a, b, c, d, ga, gb, gc, gd, pMid, slope, z: (a[2]+b[2]+c[2]+d[2])*0.25 });
   }
-  quads.sort((a,b)=>b.z-a.z);
-  quads.forEach(q=>{
-    ctx.beginPath(); ctx.moveTo(q.a[0],q.a[1]); ctx.lineTo(q.b[0],q.b[1]); ctx.lineTo(q.c[0],q.c[1]); ctx.lineTo(q.d[0],q.d[1]); ctx.closePath();
-    ctx.fillStyle=q.i%2?asp:asp2; ctx.fill();
-    ctx.strokeStyle='rgba(255,255,255,.32)'; ctx.lineWidth=1.1;
-    ctx.beginPath(); ctx.moveTo(q.a[0],q.a[1]); ctx.lineTo(q.d[0],q.d[1]); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(q.b[0],q.b[1]); ctx.lineTo(q.c[0],q.c[1]); ctx.stroke();
+  quads.sort((p,q) => q.z - p.z);
+
+  // Draw grass runoff layer first
+  quads.forEach(q => {
+    if (q.ga && q.gd) {
+      ctx.beginPath(); ctx.moveTo(q.ga[0],q.ga[1]); ctx.lineTo(q.a[0],q.a[1]); ctx.lineTo(q.d[0],q.d[1]); ctx.lineTo(q.gd[0],q.gd[1]); ctx.closePath();
+      ctx.fillStyle = q.i%2 ? grass : grass2; ctx.fill();
+    }
+    if (q.gb && q.gc) {
+      ctx.beginPath(); ctx.moveTo(q.b[0],q.b[1]); ctx.lineTo(q.gb[0],q.gb[1]); ctx.lineTo(q.gc[0],q.gc[1]); ctx.lineTo(q.c[0],q.c[1]); ctx.closePath();
+      ctx.fillStyle = q.i%2 ? grass : grass2; ctx.fill();
+    }
   });
-  const line=(pts,col,lw)=>{ ctx.beginPath(); let st=false; pts.forEach(p=>{const q=proj([p[0],p[1]+0.08,p[2]]); if(!q)return; st?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); st=true;}); ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.stroke(); };
-  line(C3.prevPts,c1,2.6); line(C3.bestPts,ok,3.2);
-  // Apex gap callout
+
+  // Draw asphalt + kerbs + edge lines + subtle centerline dashes
+  quads.forEach(q => {
+    ctx.beginPath(); ctx.moveTo(q.a[0],q.a[1]); ctx.lineTo(q.b[0],q.b[1]); ctx.lineTo(q.c[0],q.c[1]); ctx.lineTo(q.d[0],q.d[1]); ctx.closePath();
+    ctx.fillStyle = q.i%2 ? asp : asp2; ctx.fill();
+    // Subtle sunlit slope shading
+    if (Math.abs(q.slope) > 0.02) {
+      ctx.fillStyle = q.slope > 0 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.06)';
+      ctx.fill();
+    }
+    // Red/white kerbs around the apex zone
+    const nearApex = Math.abs(q.pMid - C3.apexP) < 0.024;
+    if (nearApex) {
+      const kCol = q.i%2 ? '#e53935' : '#f5f5f7';
+      ctx.strokeStyle = kCol; ctx.lineWidth = 3.6;
+      if (C3.dir === 'L' || C3.dir === 'S') { ctx.beginPath(); ctx.moveTo(q.a[0],q.a[1]); ctx.lineTo(q.d[0],q.d[1]); ctx.stroke(); }
+      if (C3.dir === 'R' || C3.dir === 'S') { ctx.beginPath(); ctx.moveTo(q.b[0],q.b[1]); ctx.lineTo(q.c[0],q.c[1]); ctx.stroke(); }
+    }
+    // Crisp white outer track borders
+    ctx.strokeStyle = isLight ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.52)';
+    ctx.lineWidth = 1.1;
+    if (!(nearApex && C3.dir === 'L')) { ctx.beginPath(); ctx.moveTo(q.a[0],q.a[1]); ctx.lineTo(q.d[0],q.d[1]); ctx.stroke(); }
+    if (!(nearApex && C3.dir === 'R')) { ctx.beginPath(); ctx.moveTo(q.b[0],q.b[1]); ctx.lineTo(q.c[0],q.c[1]); ctx.stroke(); }
+    // Dashed centerline
+    if (q.i % 2 === 0) {
+      const mx0=(q.a[0]+q.b[0])*0.5, my0=(q.a[1]+q.b[1])*0.5, mx1=(q.d[0]+q.c[0])*0.5, my1=(q.d[1]+q.c[1])*0.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(mx0,my0); ctx.lineTo(mx1,my1); ctx.stroke();
+    }
+  });
+
+  // Racing lines with soft glow
+  const drawLine = (pts, col, lw, glow) => {
+    ctx.save();
+    if (glow) { ctx.shadowColor = col; ctx.shadowBlur = 7; }
+    ctx.beginPath(); let st = false;
+    pts.forEach(p => { const q = proj([p[0], p[1]+0.09, p[2]]); if (!q) return; st ? ctx.lineTo(q[0],q[1]) : ctx.moveTo(q[0],q[1]); st = true; });
+    ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.restore();
+  };
+  drawLine(C3.prevPts, c1, 2.5, false);
+  drawLine(C3.bestPts, ok, 3.2, true);
+
+  // Apex marker pin + gap line
   const a3=interpPt(C3.bestPos,C3.bestPts,C3.apexP), b3=interpPt(C3.prevPos,C3.prevPts,C3.apexP);
-  const pa=proj([a3[0],a3[1]+0.1,a3[2]]), pb=proj([b3[0],b3[1]+0.1,b3[2]]);
-  if(pa&&pb){ ctx.strokeStyle=err; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(pb[0],pb[1]); ctx.stroke(); }
-  // Cars
-  const car=(posA,ptsA,col,lbl)=>{ const p0=interpPt(posA,ptsA,cur3), s=proj([p0[0],p0[1]+0.3,p0[2]]); if(!s)return; const rad=Math.max(4.5,Math.min(10,320/s[2])); ctx.fillStyle=col; ctx.beginPath(); ctx.arc(s[0],s[1],rad,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.stroke(); ctx.font='600 11px monospace'; ctx.textAlign='center'; ctx.fillStyle=col; ctx.fillText(lbl,s[0],s[1]-rad-4); };
-  car(C3.prevPos,C3.prevPts,c1,'PB'); car(C3.bestPos,C3.bestPts,ok,'本節');
-  document.getElementById('hud3d').innerHTML = `<span style="color:${ok}">本節 ${interpN(C3.bestPos,C3.bestSpd,cur3).toFixed(1)}</span> · <span style="color:${c1}">PB基準 ${interpN(C3.prevPos,C3.prevSpd,cur3).toFixed(1)}</span> km/h`;
-  s3.value = Math.round((cur3-C3.pMin)/(C3.pMax-C3.pMin)*1000);
+  const pa=proj([a3[0],a3[1]+0.12,a3[2]]), pb=proj([b3[0],b3[1]+0.12,b3[2]]);
+  const pinTop=proj([a3[0],a3[1]+2.8/elev,a3[2]]);
+  if(pa && pb){ ctx.strokeStyle=err; ctx.lineWidth=2.6; ctx.beginPath(); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(pb[0],pb[1]); ctx.stroke(); }
+  if(pa && pinTop){
+    ctx.strokeStyle='rgba(255,255,255,0.6)'; ctx.lineWidth=1.2; ctx.setLineDash([2,2]);
+    ctx.beginPath(); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(pinTop[0],pinTop[1]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#ff9f0a'; ctx.beginPath(); ctx.arc(pinTop[0],pinTop[1],3.5,0,Math.PI*2); ctx.fill();
+    ctx.font='700 10px -apple-system, system-ui'; ctx.textAlign='center'; ctx.fillStyle='#fff';
+    ctx.fillText('APEX', pinTop[0], pinTop[1]-7);
+  }
+
+  // Oriented 3D miniature car body with drop shadow
+  const drawCar3d = (posA, ptsA, col, lbl) => {
+    const p0 = interpPt(posA, ptsA, cur3);
+    const p1 = interpPt(posA, ptsA, Math.min(C3.pMax, cur3 + 0.0025));
+    const s0 = proj([p0[0], p0[1]+0.25, p0[2]]);
+    const s1 = proj([p1[0], p1[1]+0.25, p1[2]]);
+    if (!s0) return;
+    const sc = Math.max(0.65, Math.min(1.5, 62 / s0[2]));
+    const ang = s1 ? Math.atan2(s1[1]-s0[1], s1[0]-s0[0]) : 0;
+    ctx.save();
+    ctx.translate(s0[0], s0[1]); ctx.rotate(ang);
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.42)';
+    ctx.beginPath(); ctx.ellipse(0, 2*sc, 9*sc, 4.6*sc, 0, 0, Math.PI*2); ctx.fill();
+    // Car chassis
+    ctx.fillStyle = col;
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.roundRect(-8.5*sc, -4.3*sc, 17*sc, 8.6*sc, 3*sc); ctx.fill(); ctx.stroke();
+    // Windshield
+    ctx.fillStyle = 'rgba(15,20,28,0.75)';
+    ctx.beginPath(); ctx.roundRect(-1.5*sc, -3*sc, 5*sc, 6*sc, 1.5*sc); ctx.fill();
+    ctx.restore();
+    ctx.font = '700 10.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+    ctx.strokeStyle = 'rgba(0,0,0,0.65)'; ctx.lineWidth = 2.8; ctx.strokeText(lbl, s0[0], s0[1]-11*sc);
+    ctx.fillStyle = col; ctx.fillText(lbl, s0[0], s0[1]-11*sc);
+  };
+  drawCar3d(C3.prevPos, C3.prevPts, c1, 'PB');
+  drawCar3d(C3.bestPos, C3.bestPts, ok, '本節');
+
+  // 3D Digital HUD update
+  const bs = interpN(C3.bestPos, C3.bestSpd, cur3), ps = interpN(C3.prevPos, C3.prevSpd, cur3);
+  const dSpd = bs - ps;
+  document.getElementById('hud3dBSpd').textContent = Math.round(bs);
+  document.getElementById('hud3dPSpd').textContent = Math.round(ps);
+  const hd = document.getElementById('hud3dDiff');
+  hd.textContent = `${dSpd>=0?'+':''}${dSpd.toFixed(1)} km/h`;
+  hd.style.color = dSpd > 0.5 ? ok : dSpd < -0.5 ? err : getCSS('--fg','#f5f5f7');
+  s3.value = Math.round((cur3 - C3.pMin) / (C3.pMax - C3.pMin || 1) * 1000);
 }
 
 function tick(ts){
   const dt = lastTs===null ? 0 : Math.min(0.08,(ts-lastTs)/1000); lastTs=ts;
   if(play2d){ lapSec+=dt*SPEEDS[spdIdx]; if(lapSec>A_lapEnd) lapSec=0; }
-  if(play3){ cur3+=dt*0.012; if(cur3>C3.pMax-0.01) cur3=C3.pMin+0.01; }
+  if(play3){ cur3+=dt*0.011; if(cur3>C3.pMax-0.01) cur3=C3.pMin+0.01; }
   draw2d(); draw3d(); requestAnimationFrame(tick);
 }
 
@@ -798,8 +966,8 @@ s3.oninput=()=>{play3=false;document.getElementById('play3d').textContent='播�
 document.querySelectorAll('.cam').forEach(b=>b.onclick=()=>{
   camMode=b.dataset.cam;
   document.querySelectorAll('.cam').forEach(x=>x.classList.toggle('active',x===b));
-  if(camMode==='apex'){yaw=-2.2;pitch=0.55;dist3=86;}
-  if(camMode==='top'){yaw=-1.57;pitch=1.48;dist3=125;}
+  if(camMode==='apex'){yaw=-2.2;pitch=0.52;dist3=84;}
+  if(camMode==='top'){yaw=-1.57;pitch=1.48;dist3=122;}
   draw3d();
 });
 let drag=false,lx=0,ly=0;
@@ -813,13 +981,13 @@ teC.addEventListener('pointerdown',e=>{tDrag=true;teC.setPointerCapture(e.pointe
 teC.addEventListener('pointermove',e=>{if(tDrag)scTele(e);});
 teC.addEventListener('pointerup',()=>tDrag=false);
 window.addEventListener('resize',()=>{draw2d();draw3d();});
-// Initialize selector to latest session & its fastest valid lap
+
+// Init
 if (D.lapCatalog && D.lapCatalog.length > 0) {
-  selectSession(curSessIdx, false);
+  populateLapSelect(curSessIdx, curLapId);
+  renderActiveComparison();
 }
-if (T3) {
-  setCorner3d(c3dZoneId);
-}
+if (T3) { setCorner3d(c3dZoneId); }
 requestAnimationFrame(tick);
 </script>
 </body>

@@ -1,47 +1,69 @@
 ﻿<!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="麗寶教練" />
-<title>麗寶 G2R 單圈報告索引</title>
+<meta name="theme-color" content="#000000" id="themeMeta" />
+<title>麗寶 G2R 單圈報告</title>
 <style>
-  :root { --bg:#0f1217; --card:#171c24; --border:#28303d; --fg:#e6ebf2; --muted:#94a0b2; --primary:#3b82f6; --ok:#22c55e; --c1:#38bdf8; }
-  @media (prefers-color-scheme: light) { :root { --bg:#f4f6f9; --card:#fff; --border:#dde2ea; --fg:#18202c; --muted:#5a6577; --primary:#2563eb; --ok:#16a34a; --c1:#0284c7; } }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui,-apple-system,"Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--fg); }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 20px 14px 40px; }
-  header { padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-  h1 { margin: 0; font-size: 20px; }
+  :root, [data-theme="dark"] {
+    --bg-grad: radial-gradient(900px 420px at 15% -10%, rgba(10,132,255,.16), transparent 60%), radial-gradient(700px 380px at 90% 0%, rgba(48,209,88,.10), transparent 55%), #000000;
+    --card: rgba(28, 28, 30, 0.78);
+    --card-sub: rgba(44, 44, 46, 0.65);
+    --border: rgba(255, 255, 255, 0.10);
+    --fg: #f5f5f7; --muted: #98989d; --primary: #0a84ff; --ok: #30d158; --c1: #64d2ff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+  }
+  [data-theme="light"] {
+    --bg-grad: radial-gradient(900px 420px at 10% -10%, rgba(0,122,255,.10), transparent 60%), radial-gradient(700px 380px at 90% 0%, rgba(52,199,89,.08), transparent 55%), #f2f2f7;
+    --card: rgba(255, 255, 255, 0.84);
+    --card-sub: rgba(118, 118, 128, 0.09);
+    --border: rgba(60, 60, 67, 0.12);
+    --fg: #1c1c1e; --muted: #6c6c70; --primary: #007aff; --ok: #28a745; --c1: #0071e3;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; font-family: -apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang TC","Microsoft JhengHei",sans-serif; background:var(--bg-grad); background-attachment:fixed; color:var(--fg); min-height:100vh; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 18px 14px 44px; }
+  .top-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  .theme-btn { background:var(--card); color:var(--fg); border:1px solid var(--border); border-radius:999px; padding:6px 13px; font-size:12px; font-weight:600; cursor:pointer; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+  header { margin-bottom: 16px; }
+  h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
   .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-  .car-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .car-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: var(--shadow); }
   .car-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom: 12px; }
-  h2 { margin: 0; font-size: 16px; }
+  h2 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
   .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .btn-latest { background: var(--primary); color: #fff; text-decoration:none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-  .sess-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 9px; }
-  @media (max-width: 560px) { .wrap { padding: 14px 10px 32px; } .sess-list { grid-template-columns: 1fr; } }
-  .sess-row { display:block; text-decoration:none; color:var(--fg); background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:10px 12px; }
-  .sess-row:active, .sess-row:hover { border-color: var(--primary); }
-  .sr-top { display:flex; align-items:center; justify-content:space-between; font-size: 13px; margin-bottom: 4px; }
+  .btn-latest { background: var(--primary); color: #fff; text-decoration:none; padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .sess-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 9px; }
+  .sess-row { display:block; text-decoration:none; color:var(--fg); background:var(--card-sub); border:1px solid var(--border); border-radius:14px; padding:11px 13px; transition: transform .08s ease, border-color .15s ease; }
+  .sess-row:active { transform: scale(0.98); }
+  .sess-row:hover { border-color: var(--primary); }
+  .sr-top { display:flex; align-items:center; justify-content:space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
   .sr-bot { display:flex; align-items:center; gap: 10px; font-size: 12px; }
-  .mono { font-family: ui-monospace,SFMono-Regular,Consolas,monospace; font-variant-numeric: tabular-nums; }
+  .mono { font-family: ui-monospace,"SF Mono",SFMono-Regular,Consolas,monospace; font-variant-numeric: tabular-nums; }
   .ok { color: var(--ok); } .c1 { color: var(--c1); } .muted { color: var(--muted); }
-  .badge { padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-  .b-ok { background: rgba(34,197,94,.18); color: var(--ok); }
-  .b-new { background: rgba(56,189,248,.18); color: var(--c1); }
+  .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .b-ok { background: rgba(48,209,88,.18); color: var(--ok); }
+  .b-new { background: rgba(100,210,255,.18); color: var(--c1); }
+  @media (max-width: 560px) { .wrap { padding: 14px 10px 36px; } h1 { font-size: 22px; } .sess-list { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="top-row">
+    <span class="muted" style="font-size:12px;font-weight:600">AC-Lihpao-Coach</span>
+    <button class="theme-btn" id="themeToggle" type="button">🌙 暗黑</button>
+  </div>
   <header>
     <h1>麗寶 G2R 單圈報告</h1>
-    <div class="sub">點選任一節次即可在 Safari 完整檢視 2D/3D 動畫與單圈對比 · 更新：2026-12-24 12:25</div>
+    <div class="sub">點選任一節次檢視 2D/3D 動畫與單圈對比 · 更新：2026-12-24 13:36</div>
   </header>
   <section class='car-card'>
   <div class='car-head'>
-    <div><h2>bmw_1m</h2><div class='meta'>目前 PB <strong class='ok'>2:02.840</strong> · 理論最佳 <span class='c1'>2:02.490</span> · 共 1 節</div></div>
+    <div><h2>bmw_1m</h2><div class='meta'>PB <strong class='ok mono'>2:02.840</strong> · 理論最佳 <span class='c1 mono'>2:02.490</span> · 1 節</div></div>
     <a class='btn-latest' href='bmw_1m/latest.html'>開最新報告 →</a>
   </div>
   <div class='sess-list'>
@@ -53,7 +75,7 @@
 </section>
 <section class='car-card'>
   <div class='car-head'>
-    <div><h2>fox_bmw_m2_</h2><div class='meta'>目前 PB <strong class='ok'>2:06.047</strong> · 理論最佳 <span class='c1'>2:05.857</span> · 共 1 節</div></div>
+    <div><h2>fox_bmw_m2_</h2><div class='meta'>PB <strong class='ok mono'>2:06.047</strong> · 理論最佳 <span class='c1 mono'>2:05.857</span> · 1 節</div></div>
     <a class='btn-latest' href='fox_bmw_m2_/latest.html'>開最新報告 →</a>
   </div>
   <div class='sess-list'>
@@ -65,7 +87,7 @@
 </section>
 <section class='car-card'>
   <div class='car-head'>
-    <div><h2>ks_mazda_mx5_cup</h2><div class='meta'>目前 PB <strong class='ok'>1:55.534</strong> · 理論最佳 <span class='c1'>1:55.390</span> · 共 1 節</div></div>
+    <div><h2>ks_mazda_mx5_cup</h2><div class='meta'>PB <strong class='ok mono'>1:55.534</strong> · 理論最佳 <span class='c1 mono'>1:55.390</span> · 1 節</div></div>
     <a class='btn-latest' href='ks_mazda_mx5_cup/latest.html'>開最新報告 →</a>
   </div>
   <div class='sess-list'>
@@ -77,7 +99,7 @@
 </section>
 <section class='car-card'>
   <div class='car-head'>
-    <div><h2>ks_mazda_mx5_nd</h2><div class='meta'>目前 PB <strong class='ok'>2:04.492</strong> · 理論最佳 <span class='c1'>2:04.420</span> · 共 7 節</div></div>
+    <div><h2>ks_mazda_mx5_nd</h2><div class='meta'>PB <strong class='ok mono'>2:04.492</strong> · 理論最佳 <span class='c1 mono'>2:04.420</span> · 7 節</div></div>
     <a class='btn-latest' href='ks_mazda_mx5_nd/latest.html'>開最新報告 →</a>
   </div>
   <div class='sess-list'>
@@ -113,7 +135,7 @@
 </section>
 <section class='car-card'>
   <div class='car-head'>
-    <div><h2>ks_porsche_911_gt3_rs</h2><div class='meta'>目前 PB <strong class='ok'>1:56.913</strong> · 理論最佳 <span class='c1'>1:56.423</span> · 共 1 節</div></div>
+    <div><h2>ks_porsche_911_gt3_rs</h2><div class='meta'>PB <strong class='ok mono'>1:56.913</strong> · 理論最佳 <span class='c1 mono'>1:56.423</span> · 1 節</div></div>
     <a class='btn-latest' href='ks_porsche_911_gt3_rs/latest.html'>開最新報告 →</a>
   </div>
   <div class='sess-list'>
@@ -125,7 +147,7 @@
 </section>
 <section class='car-card'>
   <div class='car-head'>
-    <div><h2>mnba_bmw_m2_2018_c_stock</h2><div class='meta'>目前 PB <strong class='ok'>1:46.955</strong> · 理論最佳 <span class='c1'>1:46.608</span> · 共 2 節</div></div>
+    <div><h2>mnba_bmw_m2_2018_c_stock</h2><div class='meta'>PB <strong class='ok mono'>1:46.955</strong> · 理論最佳 <span class='c1 mono'>1:46.608</span> · 2 節</div></div>
     <a class='btn-latest' href='mnba_bmw_m2_2018_c_stock/latest.html'>開最新報告 →</a>
   </div>
   <div class='sess-list'>
@@ -141,5 +163,18 @@
 </section>
 
 </div>
+<script>
+const themeMeta = document.getElementById('themeMeta');
+const themeBtn = document.getElementById('themeToggle');
+function applyTheme(t) {
+  const mode = t === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', mode);
+  themeBtn.textContent = mode === 'dark' ? '🌙 暗黑' : '☀️ 亮色';
+  themeMeta.setAttribute('content', mode === 'dark' ? '#000000' : '#f2f2f7');
+  try { localStorage.setItem('acCoachTheme', mode); } catch {}
+}
+applyTheme((() => { try { return localStorage.getItem('acCoachTheme') || 'dark'; } catch { return 'dark'; } })());
+themeBtn.onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+</script>
 </body>
 </html>

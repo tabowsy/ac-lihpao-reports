@@ -232,7 +232,7 @@
 <div class="wrap">
   <div class="nav-top">
     <a class="back-link" id="homeLink" href="../index.html">← All Sessions</a>
-    <button class="theme-btn" id="themeToggle" type="button">🌙 Dark</button>
+    <button class="theme-btn" id="themeToggle" type="button">Dark</button>
   </div>
 
   <header>
@@ -353,7 +353,7 @@
 
 <script>
 const D = {
-"generatedAt":"2026-12-24 13:41:59","car":"ks_mazda_mx5_cup","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":8,"validCount":8,"notCountCount":0,"poolCount":8,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/12 12:15–12:30","sessionKey":"20261112-1215","pbId":7,"prevPbId":6,"defaultSessionIdx":0,"defaultLapId":7,"gridLen":200,
+"generatedAt":"2026-12-24 13:45:12","car":"ks_mazda_mx5_cup","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":8,"validCount":8,"notCountCount":0,"poolCount":8,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/12 12:15–12:30","sessionKey":"20261112-1215","pbId":7,"prevPbId":6,"defaultSessionIdx":0,"defaultLapId":7,"gridLen":200,
 "allTimeBest":{"file":"ks_mazda_mx5_cup_H_115534.ghost","ms":115534,"date":"11/12 12:30","s1":44.067,"s2":33.523,"s3":37.944,"source":"ghost" },
 "best":{"file":"ks_mazda_mx5_cup_H_115534.ghost","ms":115534,"date":"11/12 12:30","s1":44.067,"s2":33.523,"s3":37.944,"source":"ghost","cuts":0 },
 "prev":{"file":"ks_mazda_mx5_cup_H_116058.ghost","ms":116058,"date":"11/12 12:27","s1":44.735,"s2":33.506,"s3":37.817,"source":"ghost" },
@@ -410,7 +410,7 @@ const themeBtn = document.getElementById('themeToggle');
 function applyTheme(t) {
   const mode = t === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', mode);
-  if (themeBtn) themeBtn.textContent = mode === 'dark' ? '🌙 Dark' : '☀️ Light';
+  if (themeBtn) themeBtn.textContent = mode === 'dark' ? 'Dark' : 'Light';
   if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#000000' : '#f2f2f7');
   try { localStorage.setItem('acCoachTheme', mode); } catch {}
 }

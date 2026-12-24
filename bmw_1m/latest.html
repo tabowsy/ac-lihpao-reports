@@ -232,7 +232,7 @@
 <div class="wrap">
   <div class="nav-top">
     <a class="back-link" id="homeLink" href="../index.html">← All Sessions</a>
-    <button class="theme-btn" id="themeToggle" type="button">🌙 Dark</button>
+    <button class="theme-btn" id="themeToggle" type="button">Dark</button>
   </div>
 
   <header>
@@ -353,7 +353,7 @@
 
 <script>
 const D = {
-"generatedAt":"2026-12-24 13:41:59","car":"bmw_1m","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":3,"validCount":3,"notCountCount":0,"poolCount":3,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/12 16:26–16:35","sessionKey":"20261112-1626","pbId":2,"prevPbId":1,"defaultSessionIdx":0,"defaultLapId":2,"gridLen":200,
+"generatedAt":"2026-12-24 13:45:11","car":"bmw_1m","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":3,"validCount":3,"notCountCount":0,"poolCount":3,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/12 16:26–16:35","sessionKey":"20261112-1626","pbId":2,"prevPbId":1,"defaultSessionIdx":0,"defaultLapId":2,"gridLen":200,
 "allTimeBest":{"file":"bmw_1m_SM_122840.ghost","ms":122840,"date":"11/12 16:35","s1":45.616,"s2":36.140,"s3":41.084,"source":"ghost" },
 "best":{"file":"bmw_1m_SM_122840.ghost","ms":122840,"date":"11/12 16:35","s1":45.616,"s2":36.140,"s3":41.084,"source":"ghost","cuts":0 },
 "prev":{"file":"bmw_1m_SM_124071.ghost","ms":124071,"date":"11/12 16:28","s1":46.441,"s2":36.897,"s3":40.734,"source":"ghost" },
@@ -410,7 +410,7 @@ const themeBtn = document.getElementById('themeToggle');
 function applyTheme(t) {
   const mode = t === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', mode);
-  if (themeBtn) themeBtn.textContent = mode === 'dark' ? '🌙 Dark' : '☀️ Light';
+  if (themeBtn) themeBtn.textContent = mode === 'dark' ? 'Dark' : 'Light';
   if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#000000' : '#f2f2f7');
   try { localStorage.setItem('acCoachTheme', mode); } catch {}
 }

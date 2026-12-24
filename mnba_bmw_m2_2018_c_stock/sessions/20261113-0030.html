@@ -232,7 +232,7 @@
 <div class="wrap">
   <div class="nav-top">
     <a class="back-link" id="homeLink" href="../index.html">← All Sessions</a>
-    <button class="theme-btn" id="themeToggle" type="button">🌙 Dark</button>
+    <button class="theme-btn" id="themeToggle" type="button">Dark</button>
   </div>
 
   <header>
@@ -353,7 +353,7 @@
 
 <script>
 const D = {
-"generatedAt":"2026-12-24 13:42:04","car":"mnba_bmw_m2_2018_c_stock","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":4,"validCount":4,"notCountCount":0,"poolCount":4,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/13 00:30–00:32","sessionKey":"20261113-0030","pbId":3,"prevPbId":2,"defaultSessionIdx":0,"defaultLapId":3,"gridLen":200,
+"generatedAt":"2026-12-24 13:45:16","car":"mnba_bmw_m2_2018_c_stock","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":4,"validCount":4,"notCountCount":0,"poolCount":4,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/13 00:30–00:32","sessionKey":"20261113-0030","pbId":3,"prevPbId":2,"defaultSessionIdx":0,"defaultLapId":3,"gridLen":200,
 "allTimeBest":{"file":"mnba_bmw_m2_2018_c_stock_SM_106955.ghost","ms":106955,"date":"11/13 00:32","s1":40.028,"s2":31.202,"s3":35.725,"source":"ghost" },
 "best":{"file":"mnba_bmw_m2_2018_c_stock_SM_106955.ghost","ms":106955,"date":"11/13 00:32","s1":40.028,"s2":31.202,"s3":35.725,"source":"ghost","cuts":0 },
 "prev":{"file":"mnba_bmw_m2_2018_c_stock_ST_118588.ghost","ms":118588,"date":"11/12 17:35","s1":44.348,"s2":34.430,"s3":39.810,"source":"ghost" },
@@ -410,7 +410,7 @@ const themeBtn = document.getElementById('themeToggle');
 function applyTheme(t) {
   const mode = t === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', mode);
-  if (themeBtn) themeBtn.textContent = mode === 'dark' ? '🌙 Dark' : '☀️ Light';
+  if (themeBtn) themeBtn.textContent = mode === 'dark' ? 'Dark' : 'Light';
   if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#000000' : '#f2f2f7');
   try { localStorage.setItem('acCoachTheme', mode); } catch {}
 }

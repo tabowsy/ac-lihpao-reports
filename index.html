@@ -55,11 +55,11 @@
 <div class="wrap">
   <div class="top-row">
     <span class="muted" style="font-size:12px;font-weight:600">AC-Lihpao-Coach</span>
-    <button class="theme-btn" id="themeToggle" type="button">🌙 Dark</button>
+    <button class="theme-btn" id="themeToggle" type="button">Dark</button>
   </div>
   <header>
     <h1>Lihpao G2R Telemetry</h1>
-    <div class="sub">Select a session to inspect 2D/3D lines &amp; lap deltas · Updated 2026-12-24 13:42</div>
+    <div class="sub">Select a session to inspect 2D/3D lines &amp; lap deltas · Updated 2026-12-24 13:45</div>
   </header>
   <section class='car-card'>
   <div class='car-head'>
@@ -169,7 +169,7 @@ const themeBtn = document.getElementById('themeToggle');
 function applyTheme(t) {
   const mode = t === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', mode);
-  themeBtn.textContent = mode === 'dark' ? '🌙 Dark' : '☀️ Light';
+  themeBtn.textContent = mode === 'dark' ? 'Dark' : 'Light';
   themeMeta.setAttribute('content', mode === 'dark' ? '#000000' : '#f2f2f7');
   try { localStorage.setItem('acCoachTheme', mode); } catch {}
 }

@@ -218,9 +218,12 @@
     #map2d { height: 226px !important; }
     #c3d { height: 292px !important; }
     #tele { height: 118px !important; }
-    .spd-num { font-size: 14px; }
-    .speed-card { gap: 7px; padding: 4px 8px; }
-    .delta-pill { font-size: 11px; padding: 3px 8px; }
+    .spd-num { font-size: 13px; }
+    .spd-unit { font-size: 8px; }
+    .speed-card { gap: 6px; padding: 4px 7px; }
+    .pm-bar { width: 5px; height: 20px; }
+    .pedal-mini { gap: 2px; }
+    .delta-pill { font-size: 10.5px; padding: 3px 7px; }
     .sbar-row { grid-template-columns: 50px 1fr 48px 74px; gap: 6px; font-size: 11px; }
     table { font-size: 11px; }
     th, td { padding: 7px 5px; white-space: nowrap; }
@@ -271,11 +274,15 @@
         <div class="hud-pill mono">
           <div class="speed-card">
             <div class="spd-blk"><span class="spd-tag" id="hud2dTLbl">LAP</span><span><span class="spd-num ok" id="hud2dBSpd">0</span><span class="spd-unit">km/h</span></span></div>
-            <div class="spd-div"></div>
-            <div class="spd-blk"><span class="spd-tag" id="hud2dBLbl">PB</span><span><span class="spd-num" style="color:var(--c1)" id="hud2dPSpd">0</span><span class="spd-unit">km/h</span></span></div>
-            <div class="pedal-mini" id="hud2dPedals">
+            <div class="pedal-mini" id="hud2dPedals" style="display:none">
               <div class="pm-bar" title="Throttle"><div class="pm-fill" id="pmThr" style="height:0%;background:var(--ok)"></div></div>
               <div class="pm-bar" title="Brake"><div class="pm-fill" id="pmBrk" style="height:0%;background:var(--err)"></div></div>
+            </div>
+            <div class="spd-div"></div>
+            <div class="spd-blk"><span class="spd-tag" id="hud2dBLbl">PB</span><span><span class="spd-num" style="color:var(--c1)" id="hud2dPSpd">0</span><span class="spd-unit">km/h</span></span></div>
+            <div class="pedal-mini" id="hud2dBasePedals" style="display:none">
+              <div class="pm-bar" title="Throttle"><div class="pm-fill" id="pmBThr" style="height:0%;background:var(--ok)"></div></div>
+              <div class="pm-bar" title="Brake"><div class="pm-fill" id="pmBBrk" style="height:0%;background:var(--err)"></div></div>
             </div>
           </div>
           <div class="delta-pill" id="hud2dDelta">0.000s</div>
@@ -303,9 +310,17 @@
         <canvas id="c3d" style="height:348px;cursor:grab;touch-action:none"></canvas>
         <div class="hud-pill mono">
           <div class="speed-card">
-            <div class="spd-blk"><span class="spd-tag">LAP</span><span><span class="spd-num ok" id="hud3dBSpd">0</span><span class="spd-unit">km/h</span></span></div>
+            <div class="spd-blk"><span class="spd-tag" id="hud3dTLbl">LAP</span><span><span class="spd-num ok" id="hud3dBSpd">0</span><span class="spd-unit">km/h</span></span></div>
+            <div class="pedal-mini" id="hud3dPedals" style="display:none">
+              <div class="pm-bar" title="Throttle"><div class="pm-fill" id="pm3Thr" style="height:0%;background:var(--ok)"></div></div>
+              <div class="pm-bar" title="Brake"><div class="pm-fill" id="pm3Brk" style="height:0%;background:var(--err)"></div></div>
+            </div>
             <div class="spd-div"></div>
-            <div class="spd-blk"><span class="spd-tag">PB</span><span><span class="spd-num" style="color:var(--c1)" id="hud3dPSpd">0</span><span class="spd-unit">km/h</span></span></div>
+            <div class="spd-blk"><span class="spd-tag" id="hud3dBLbl">PB</span><span><span class="spd-num" style="color:var(--c1)" id="hud3dPSpd">0</span><span class="spd-unit">km/h</span></span></div>
+            <div class="pedal-mini" id="hud3dBasePedals" style="display:none">
+              <div class="pm-bar" title="Throttle"><div class="pm-fill" id="pm3BThr" style="height:0%;background:var(--ok)"></div></div>
+              <div class="pm-bar" title="Brake"><div class="pm-fill" id="pm3BBrk" style="height:0%;background:var(--err)"></div></div>
+            </div>
           </div>
           <div class="delta-pill" id="hud3dDiff">Δ 0.0</div>
         </div>
@@ -353,7 +368,7 @@
 
 <script>
 const D = {
-"generatedAt":"2026-12-24 13:45:12","car":"ks_mazda_mx5_cup","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":8,"validCount":8,"notCountCount":0,"poolCount":8,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/12 12:15–12:30","sessionKey":"20261112-1215","pbId":7,"prevPbId":6,"defaultSessionIdx":0,"defaultLapId":7,"gridLen":200,
+"generatedAt":"2026-12-24 14:00:04","car":"ks_mazda_mx5_cup","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":8,"validCount":8,"notCountCount":0,"poolCount":8,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/12 12:15–12:30","sessionKey":"20261112-1215","pbId":7,"prevPbId":6,"defaultSessionIdx":0,"defaultLapId":7,"gridLen":200,
 "allTimeBest":{"file":"ks_mazda_mx5_cup_H_115534.ghost","ms":115534,"date":"11/12 12:30","s1":44.067,"s2":33.523,"s3":37.944,"source":"ghost" },
 "best":{"file":"ks_mazda_mx5_cup_H_115534.ghost","ms":115534,"date":"11/12 12:30","s1":44.067,"s2":33.523,"s3":37.944,"source":"ghost","cuts":0 },
 "prev":{"file":"ks_mazda_mx5_cup_H_116058.ghost","ms":116058,"date":"11/12 12:27","s1":44.735,"s2":33.506,"s3":37.817,"source":"ghost" },
@@ -463,6 +478,7 @@ let A_N = D.track.length;
 let A_tBest = D.tBest, A_tPrev = D.tPrev, A_sBest = D.sBest, A_sPrev = D.sPrev, A_delta = D.delta;
 let A_dRate = D.delta.map((_,i)=>{ const i0=Math.max(0,i-3), i1=Math.min(D.track.length-1,i+3); return (D.delta[i1]-D.delta[i0])/((i1-i0)/6); });
 let A_hasThr = D.hasTc, A_thr = D.thr, A_brk = D.brk;
+let A_baseHasThr = false, A_baseThr = [], A_baseBrk = [];
 let A_lapEnd = D.best.ms / 1000;
 let A_targetLbl = '本節', A_baseLbl = 'PB';
 
@@ -530,11 +546,15 @@ function renderActiveComparison() {
   });
   A_hasThr = !!(target.hasP && target.thr && target.brk);
   A_thr = target.thr || []; A_brk = target.brk || [];
+  A_baseHasThr = !!(base.hasP && base.thr && base.brk);
+  A_baseThr = base.thr || []; A_baseBrk = base.brk || [];
   A_lapEnd = target.ms / 1000;
   lapSec = 0;
 
   document.getElementById('hud2dTLbl').textContent = A_targetLbl;
   document.getElementById('hud2dBLbl').textContent = A_baseLbl;
+  document.getElementById('hud3dTLbl').textContent = A_targetLbl;
+  document.getElementById('hud3dBLbl').textContent = A_baseLbl;
 
   const diffSec = (target.ms - base.ms) / 1000;
   const ncBadge = !target.valid ? ` · INVALID (${target.cuts} cuts)` : '';
@@ -725,6 +745,14 @@ function draw2d() {
     document.getElementById('pmBrk').style.height = `${Math.round(sampleArrLen(A_brk,pB)*100)}%`;
   } else {
     pMini.style.display = 'none';
+  }
+  const pbMini = document.getElementById('hud2dBasePedals');
+  if (A_baseHasThr) {
+    pbMini.style.display = 'flex';
+    document.getElementById('pmBThr').style.height = `${Math.round(sampleArrLen(A_baseThr,pP)*100)}%`;
+    document.getElementById('pmBBrk').style.height = `${Math.round(sampleArrLen(A_baseBrk,pP)*100)}%`;
+  } else {
+    pbMini.style.display = 'none';
   }
   document.getElementById('distLbl').textContent = `${Math.round(pB*D.trackLen)}m`;
   document.getElementById('timeLbl').textContent = `${lapSec.toFixed(2)}s`;
@@ -947,6 +975,22 @@ function draw3d() {
   const dSpd = bs - ps;
   document.getElementById('hud3dBSpd').textContent = Math.round(bs);
   document.getElementById('hud3dPSpd').textContent = Math.round(ps);
+  const p3Mini = document.getElementById('hud3dPedals');
+  if (A_hasThr) {
+    p3Mini.style.display = 'flex';
+    document.getElementById('pm3Thr').style.height = `${Math.round(sampleArrLen(A_thr, cur3)*100)}%`;
+    document.getElementById('pm3Brk').style.height = `${Math.round(sampleArrLen(A_brk, cur3)*100)}%`;
+  } else {
+    p3Mini.style.display = 'none';
+  }
+  const p3bMini = document.getElementById('hud3dBasePedals');
+  if (A_baseHasThr) {
+    p3bMini.style.display = 'flex';
+    document.getElementById('pm3BThr').style.height = `${Math.round(sampleArrLen(A_baseThr, cur3)*100)}%`;
+    document.getElementById('pm3BBrk').style.height = `${Math.round(sampleArrLen(A_baseBrk, cur3)*100)}%`;
+  } else {
+    p3bMini.style.display = 'none';
+  }
   const hd = document.getElementById('hud3dDiff');
   hd.textContent = `${dSpd>=0?'+':''}${dSpd.toFixed(1)} km/h`;
   hd.style.color = dSpd > 0.5 ? ok : dSpd < -0.5 ? err : getCSS('--fg','#f5f5f7');

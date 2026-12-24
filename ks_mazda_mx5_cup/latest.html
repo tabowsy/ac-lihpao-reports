@@ -2,7 +2,11 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="麗寶教練" />
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)" />
 <title>麗寶 23彎 自動駕駛教練報告</title>
 <style>
   :root {
@@ -69,7 +73,7 @@
   tr.click:hover { background: var(--bg); cursor: pointer; }
   .r { text-align: right; }
   .ok { color: var(--ok); } .err { color: var(--err); } .warn { color: var(--warn); } .muted { color: var(--muted); }
-  .scroll-x { overflow-x: auto; }
+  .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .sbar-row { display: grid; grid-template-columns: 64px 1fr 56px 86px; gap: 8px; align-items: center; font-size: 12px; margin-bottom: 6px; }
   .sbar-track { height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
   .sbar-fill { height: 100%; border-radius: 999px; }
@@ -77,12 +81,39 @@
   .rel { position: relative; }
   .hud { position: absolute; top: 8px; left: 10px; font-size: 12px; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
   .hint-br { position: absolute; bottom: 6px; right: 10px; font-size: 11px; color: var(--muted); pointer-events: none; }
+  .back-link { display: inline-flex; align-items: center; gap: 4px; color: var(--primary); text-decoration: none; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+  .back-link:hover { text-decoration: underline; }
+  @media (max-width: 640px) {
+    .wrap { padding: 12px 10px 32px; }
+    header { align-items: flex-start; gap: 6px; margin-bottom: 12px; padding-bottom: 10px; }
+    h1 { font-size: 17px; }
+    h2 { font-size: 14px; }
+    .kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card { padding: 11px; border-radius: 9px; }
+    .kpi-lbl { font-size: 11px; }
+    .kpi-val { font-size: 18px; }
+    .kpi-sub { font-size: 11px; }
+    .sel-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; }
+    .sel-grp { width: 100%; }
+    button { padding: 7px 11px; font-size: 12px; min-height: 34px; }
+    select { font-size: 16px; min-height: 38px; padding: 6px 8px; }
+    #map2d { height: 220px !important; }
+    #c3d { height: 280px !important; }
+    #tele { height: 118px !important; }
+    input[type=range] { height: 28px; }
+    .sbar-row { grid-template-columns: 50px 1fr 48px 74px; gap: 6px; font-size: 11px; }
+    table { font-size: 11px; }
+    th, td { padding: 6px 5px; white-space: nowrap; }
+    .tips li { font-size: 12px; padding: 8px 10px; }
+    .hud { font-size: 11px; top: 6px; left: 8px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
+      <a class="back-link" id="homeLink" href="../index.html">← 所有報告首頁</a>
       <h1 id="title">麗寶 23彎 自動駕駛教練報告</h1>
       <div class="sub" id="subtitle"></div>
     </div>
@@ -199,7 +230,7 @@
 
 <script>
 const D = {
-"generatedAt":"2026-12-23 23:25:04","car":"ks_mazda_mx5_cup","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":8,"validCount":8,"notCountCount":0,"poolCount":8,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/12 12:15–12:30","sessionKey":"20261112-1215","pbId":7,"prevPbId":6,"defaultSessionIdx":0,"defaultLapId":7,"gridLen":200,
+"generatedAt":"2026-12-24 12:25:12","car":"ks_mazda_mx5_cup","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":8,"validCount":8,"notCountCount":0,"poolCount":8,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/12 12:15–12:30","sessionKey":"20261112-1215","pbId":7,"prevPbId":6,"defaultSessionIdx":0,"defaultLapId":7,"gridLen":200,
 "allTimeBest":{"file":"ks_mazda_mx5_cup_H_115534.ghost","ms":115534,"date":"11/12 12:30","s1":44.067,"s2":33.523,"s3":37.944,"source":"ghost" },
 "best":{"file":"ks_mazda_mx5_cup_H_115534.ghost","ms":115534,"date":"11/12 12:30","s1":44.067,"s2":33.523,"s3":37.944,"source":"ghost","cuts":0 },
 "prev":{"file":"ks_mazda_mx5_cup_H_116058.ghost","ms":116058,"date":"11/12 12:27","s1":44.735,"s2":33.506,"s3":37.817,"source":"ghost" },
@@ -318,9 +349,11 @@ const sampleTimePosLen = (ts, s) => {
   return (lo + (s - ts[lo]) / (ts[hi] - ts[lo] || 1e-6)) / (len - 1);
 };
 
-// Session link helper (for clicking rows in the sessions summary table below)
+// Session & home link helpers
 const isInSessionsDir = /\/sessions\//i.test(location.pathname.replace(/\\/g, '/'));
 const sessionHref = file => isInSessionsDir ? file : `sessions/${file}`;
+const homeEl = document.getElementById('homeLink');
+if (homeEl) homeEl.href = isInSessionsDir ? '../../index.html' : '../index.html';
 
 function populateLapSelect(sIdx, pickLapId) {
   const sess = (D.sessions || []).find(x => x.sessionIdx === sIdx);

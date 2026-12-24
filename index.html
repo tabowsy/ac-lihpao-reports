@@ -11,7 +11,7 @@
   @media (prefers-color-scheme: light) { :root { --bg:#f4f6f9; --card:#fff; --border:#dde2ea; --fg:#18202c; --muted:#5a6577; --primary:#2563eb; --ok:#16a34a; --c1:#0284c7; } }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui,-apple-system,"Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--fg); }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 18px 14px 40px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 20px 14px 40px; }
   header { padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
   h1 { margin: 0; font-size: 20px; }
   .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -19,8 +19,9 @@
   .car-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom: 12px; }
   h2 { margin: 0; font-size: 16px; }
   .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .btn-latest { background: var(--primary); color: #fff; text-decoration:none; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-  .sess-list { display: grid; gap: 8px; }
+  .btn-latest { background: var(--primary); color: #fff; text-decoration:none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .sess-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 9px; }
+  @media (max-width: 560px) { .wrap { padding: 14px 10px 32px; } .sess-list { grid-template-columns: 1fr; } }
   .sess-row { display:block; text-decoration:none; color:var(--fg); background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:10px 12px; }
   .sess-row:active, .sess-row:hover { border-color: var(--primary); }
   .sr-top { display:flex; align-items:center; justify-content:space-between; font-size: 13px; margin-bottom: 4px; }
@@ -36,9 +37,33 @@
 <div class="wrap">
   <header>
     <h1>麗寶 G2R 單圈報告</h1>
-    <div class="sub">點選任一節次即可在 Safari 完整檢視 2D/3D 動畫與單圈對比 · 更新：2026-12-24 12:10</div>
+    <div class="sub">點選任一節次即可在 Safari 完整檢視 2D/3D 動畫與單圈對比 · 更新：2026-12-24 12:25</div>
   </header>
   <section class='car-card'>
+  <div class='car-head'>
+    <div><h2>bmw_1m</h2><div class='meta'>目前 PB <strong class='ok'>2:02.840</strong> · 理論最佳 <span class='c1'>2:02.490</span> · 共 1 節</div></div>
+    <a class='btn-latest' href='bmw_1m/latest.html'>開最新報告 →</a>
+  </div>
+  <div class='sess-list'>
+    <a class='sess-row' href='bmw_1m/sessions/20261112-1626.html'>
+      <div class='sr-top'><span class='mono'>11/12 16:26–16:35</span><span class='badge b-new'>最新</span></div>
+      <div class='sr-bot'><span class='mono'><strong>2:02.840</strong></span><span class='badge b-ok'>PB</span><span class='muted'>3 有效 / 0 無效</span></div>
+    </a>
+  </div>
+</section>
+<section class='car-card'>
+  <div class='car-head'>
+    <div><h2>fox_bmw_m2_</h2><div class='meta'>目前 PB <strong class='ok'>2:06.047</strong> · 理論最佳 <span class='c1'>2:05.857</span> · 共 1 節</div></div>
+    <a class='btn-latest' href='fox_bmw_m2_/latest.html'>開最新報告 →</a>
+  </div>
+  <div class='sess-list'>
+    <a class='sess-row' href='fox_bmw_m2_/sessions/20261112-1613.html'>
+      <div class='sr-top'><span class='mono'>11/12 16:13–16:16</span><span class='badge b-new'>最新</span></div>
+      <div class='sr-bot'><span class='mono'><strong>2:06.047</strong></span><span class='badge b-ok'>PB</span><span class='muted'>2 有效 / 0 無效</span></div>
+    </a>
+  </div>
+</section>
+<section class='car-card'>
   <div class='car-head'>
     <div><h2>ks_mazda_mx5_cup</h2><div class='meta'>目前 PB <strong class='ok'>1:55.534</strong> · 理論最佳 <span class='c1'>1:55.390</span> · 共 1 節</div></div>
     <a class='btn-latest' href='ks_mazda_mx5_cup/latest.html'>開最新報告 →</a>
@@ -83,6 +108,34 @@
     <a class='sess-row' href='ks_mazda_mx5_nd/sessions/20261202-2216.html'>
       <div class='sr-top'><span class='mono'>12/02 22:16–22:59</span></div>
       <div class='sr-bot'><span class='mono'><strong>2:05.484</strong></span><span class='mono muted'>+0.992s</span><span class='muted'>6 有效 / 0 無效</span></div>
+    </a>
+  </div>
+</section>
+<section class='car-card'>
+  <div class='car-head'>
+    <div><h2>ks_porsche_911_gt3_rs</h2><div class='meta'>目前 PB <strong class='ok'>1:56.913</strong> · 理論最佳 <span class='c1'>1:56.423</span> · 共 1 節</div></div>
+    <a class='btn-latest' href='ks_porsche_911_gt3_rs/latest.html'>開最新報告 →</a>
+  </div>
+  <div class='sess-list'>
+    <a class='sess-row' href='ks_porsche_911_gt3_rs/sessions/20261112-1639.html'>
+      <div class='sr-top'><span class='mono'>11/12 16:39–16:42</span><span class='badge b-new'>最新</span></div>
+      <div class='sr-bot'><span class='mono'><strong>1:56.913</strong></span><span class='badge b-ok'>PB</span><span class='muted'>2 有效 / 0 無效</span></div>
+    </a>
+  </div>
+</section>
+<section class='car-card'>
+  <div class='car-head'>
+    <div><h2>mnba_bmw_m2_2018_c_stock</h2><div class='meta'>目前 PB <strong class='ok'>1:46.955</strong> · 理論最佳 <span class='c1'>1:46.608</span> · 共 2 節</div></div>
+    <a class='btn-latest' href='mnba_bmw_m2_2018_c_stock/latest.html'>開最新報告 →</a>
+  </div>
+  <div class='sess-list'>
+    <a class='sess-row' href='mnba_bmw_m2_2018_c_stock/sessions/20261113-0030.html'>
+      <div class='sr-top'><span class='mono'>11/13 00:30–00:32</span><span class='badge b-new'>最新</span></div>
+      <div class='sr-bot'><span class='mono'><strong>1:46.955</strong></span><span class='badge b-ok'>PB</span><span class='muted'>2 有效 / 0 無效</span></div>
+    </a>
+    <a class='sess-row' href='mnba_bmw_m2_2018_c_stock/sessions/20261112-1733.html'>
+      <div class='sr-top'><span class='mono'>11/12 17:33–17:35</span></div>
+      <div class='sr-bot'><span class='mono'><strong>1:58.588</strong></span><span class='mono muted'>+11.633s</span><span class='muted'>2 有效 / 0 無效</span></div>
     </a>
   </div>
 </section>

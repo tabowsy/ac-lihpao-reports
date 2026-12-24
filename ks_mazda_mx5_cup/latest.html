@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="麗寶教練" />
 <meta name="theme-color" content="#000000" id="themeMeta" />
-<title>麗寶 23彎 自動駕駛教練報告</title>
+<title>Lihpao G2R Telemetry</title>
 <style>
   :root, [data-theme="dark"] {
     --bg: #000000;
@@ -231,38 +231,38 @@
 <body>
 <div class="wrap">
   <div class="nav-top">
-    <a class="back-link" id="homeLink" href="../index.html">← 所有報告首頁</a>
-    <button class="theme-btn" id="themeToggle" type="button">🌙 暗黑</button>
+    <a class="back-link" id="homeLink" href="../index.html">← All Sessions</a>
+    <button class="theme-btn" id="themeToggle" type="button">🌙 Dark</button>
   </div>
 
   <header>
-    <h1 id="title">麗寶 23彎 自動駕駛教練報告</h1>
+    <h1 id="title">Lihpao G2R Telemetry</h1>
     <div class="sub" id="subtitle"></div>
     <div class="gen mono" id="genTime"></div>
   </header>
 
   <div class="sel-bar">
-    <span class="sel-lbl" id="sessBadge">本節</span>
+    <span class="sel-lbl" id="sessBadge">Session</span>
     <div class="sel-grp">
-      <span class="sel-lbl">單圈</span>
+      <span class="sel-lbl">Lap</span>
       <select id="lapSel" style="flex:1;min-width:160px"></select>
     </div>
-    <button id="btnSessBest" class="primary" type="button">回本節最快</button>
+    <button id="btnSessBest" class="primary" type="button">Session Best</button>
   </div>
 
   <div class="grid kpis" id="kpis"></div>
 
   <div class="card mb">
-    <h2>本次重點建議</h2>
+    <h2>Coaching Notes</h2>
     <ul class="tips" id="tips"></ul>
   </div>
 
   <div class="grid two-col">
     <div class="card">
       <div class="row">
-        <h2 style="margin:0">雙車動畫對比</h2>
+        <h2 style="margin:0">Track Map &amp; Telemetry</h2>
         <div style="display:flex;gap:5px;flex-wrap:wrap">
-          <button id="play2d" class="primary" type="button">暫停</button>
+          <button id="play2d" class="primary" type="button">Pause</button>
           <button id="spd2d" class="mono" type="button">2x</button>
         </div>
       </div>
@@ -270,12 +270,12 @@
         <canvas id="map2d" style="height:268px"></canvas>
         <div class="hud-pill mono">
           <div class="speed-card">
-            <div class="spd-blk"><span class="spd-tag" id="hud2dTLbl">本節</span><span><span class="spd-num ok" id="hud2dBSpd">0</span><span class="spd-unit">km/h</span></span></div>
+            <div class="spd-blk"><span class="spd-tag" id="hud2dTLbl">LAP</span><span><span class="spd-num ok" id="hud2dBSpd">0</span><span class="spd-unit">km/h</span></span></div>
             <div class="spd-div"></div>
             <div class="spd-blk"><span class="spd-tag" id="hud2dBLbl">PB</span><span><span class="spd-num" style="color:var(--c1)" id="hud2dPSpd">0</span><span class="spd-unit">km/h</span></span></div>
             <div class="pedal-mini" id="hud2dPedals">
-              <div class="pm-bar" title="油門"><div class="pm-fill" id="pmThr" style="height:0%;background:var(--ok)"></div></div>
-              <div class="pm-bar" title="煞車"><div class="pm-fill" id="pmBrk" style="height:0%;background:var(--err)"></div></div>
+              <div class="pm-bar" title="Throttle"><div class="pm-fill" id="pmThr" style="height:0%;background:var(--ok)"></div></div>
+              <div class="pm-bar" title="Brake"><div class="pm-fill" id="pmBrk" style="height:0%;background:var(--err)"></div></div>
             </div>
           </div>
           <div class="delta-pill" id="hud2dDelta">0.000s</div>
@@ -288,14 +288,14 @@
     <div class="card">
       <div class="row">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <h2 style="margin:0" id="c3dTitle">3D 走線</h2>
-          <select id="c3dSel" title="選擇彎道"></select>
+          <h2 style="margin:0" id="c3dTitle">3D Corner View</h2>
+          <select id="c3dSel" title="Select Corner"></select>
         </div>
         <div style="display:flex;gap:4px;flex-wrap:wrap">
-          <button id="play3d" class="primary" type="button">暫停</button>
-          <button data-cam="apex" class="cam active" type="button">彎心</button>
-          <button data-cam="chase" class="cam" type="button">追車</button>
-          <button data-cam="top" class="cam" type="button">俯視</button>
+          <button id="play3d" class="primary" type="button">Pause</button>
+          <button data-cam="apex" class="cam active" type="button">Apex</button>
+          <button data-cam="chase" class="cam" type="button">Chase</button>
+          <button data-cam="top" class="cam" type="button">Top</button>
           <button id="elevBtn" class="mono" type="button">3x</button>
         </div>
       </div>
@@ -303,31 +303,31 @@
         <canvas id="c3d" style="height:348px;cursor:grab;touch-action:none"></canvas>
         <div class="hud-pill mono">
           <div class="speed-card">
-            <div class="spd-blk"><span class="spd-tag">本節</span><span><span class="spd-num ok" id="hud3dBSpd">0</span><span class="spd-unit">km/h</span></span></div>
+            <div class="spd-blk"><span class="spd-tag">LAP</span><span><span class="spd-num ok" id="hud3dBSpd">0</span><span class="spd-unit">km/h</span></span></div>
             <div class="spd-div"></div>
             <div class="spd-blk"><span class="spd-tag">PB</span><span><span class="spd-num" style="color:var(--c1)" id="hud3dPSpd">0</span><span class="spd-unit">km/h</span></span></div>
           </div>
           <div class="delta-pill" id="hud3dDiff">Δ 0.0</div>
         </div>
-        <div class="hint-br">拖曳旋轉 · 滾輪縮放</div>
+        <div class="hint-br">Drag to orbit · Scroll to zoom</div>
       </div>
-      <div class="scrub-row mono"><span>入彎</span><input id="scrub3d" type="range" min="0" max="1000" value="480" /><span>出彎</span></div>
+      <div class="scrub-row mono"><span>Entry</span><input id="scrub3d" type="range" min="0" max="1000" value="480" /><span>Exit</span></div>
     </div>
   </div>
 
   <div class="card mb">
-    <h2>各彎道穩定度：「運氣好 / 不穩」雷達圖（最快前 <span id="poolN"></span> 圈標準差 σ）</h2>
+    <h2>Corner Stability (Top <span id="poolN"></span> Laps · σ)</h2>
     <div id="stabBars"></div>
   </div>
 
   <div class="card mb">
-    <h2>15 區段完整數據表（點擊列跳轉 2D / 3D）</h2>
+    <h2>Sector Breakdown</h2>
     <div class="scroll-x">
       <table>
         <thead>
           <tr>
-            <th>區段</th><th>標籤</th><th class="r mono">本節 vs 基準</th><th class="r mono">波動 σ / 落差</th>
-            <th class="r mono">彎心速 (節/基)</th><th class="r mono">距左緣 (節/基)</th><th class="r mono">走線差</th>
+            <th>Corner</th><th>Status</th><th class="r mono">Delta</th><th class="r mono">σ / Spread</th>
+            <th class="r mono">Apex (L/PB)</th><th class="r mono">Left %</th><th class="r mono">Line Diff</th>
           </tr>
         </thead>
         <tbody id="zoneRows"></tbody>
@@ -336,24 +336,24 @@
   </div>
 
   <div class="card mb">
-    <h2>本節有效單圈紀錄</h2>
+    <h2>Valid Laps</h2>
     <div class="scroll-x">
       <table>
-        <thead><tr><th>時間</th><th>來源</th><th>檔名</th><th class="r mono">總時間</th><th class="r mono">S1</th><th class="r mono">S2</th><th class="r mono">S3</th></tr></thead>
+        <thead><tr><th>Time</th><th>Source</th><th>File</th><th class="r mono">Lap Time</th><th class="r mono">S1</th><th class="r mono">S2</th><th class="r mono">S3</th></tr></thead>
         <tbody id="ghostRows"></tbody>
       </table>
     </div>
   </div>
 
   <div class="card card-err">
-    <h2>本節 NOT COUNT / 失敗圈（已排除於 PB 與統計）</h2>
+    <h2>Invalid / NOT COUNT Laps</h2>
     <div id="notCountWrap"></div>
   </div>
 </div>
 
 <script>
 const D = {
-"generatedAt":"2026-12-24 13:36:07","car":"ks_mazda_mx5_cup","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":8,"validCount":8,"notCountCount":0,"poolCount":8,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/12 12:15–12:30","sessionKey":"20261112-1215","pbId":7,"prevPbId":6,"defaultSessionIdx":0,"defaultLapId":7,"gridLen":200,
+"generatedAt":"2026-12-24 13:41:59","car":"ks_mazda_mx5_cup","trackName":"麗寶國際賽車場 G2R (23彎)","trackLen":3453.66,"ghostCount":8,"validCount":8,"notCountCount":0,"poolCount":8,"hasTc":false,"pedalSource":"none","mode":"new_pb","latestSessionLabel":"11/12 12:15–12:30","sessionKey":"20261112-1215","pbId":7,"prevPbId":6,"defaultSessionIdx":0,"defaultLapId":7,"gridLen":200,
 "allTimeBest":{"file":"ks_mazda_mx5_cup_H_115534.ghost","ms":115534,"date":"11/12 12:30","s1":44.067,"s2":33.523,"s3":37.944,"source":"ghost" },
 "best":{"file":"ks_mazda_mx5_cup_H_115534.ghost","ms":115534,"date":"11/12 12:30","s1":44.067,"s2":33.523,"s3":37.944,"source":"ghost","cuts":0 },
 "prev":{"file":"ks_mazda_mx5_cup_H_116058.ghost","ms":116058,"date":"11/12 12:27","s1":44.735,"s2":33.506,"s3":37.817,"source":"ghost" },
@@ -410,7 +410,7 @@ const themeBtn = document.getElementById('themeToggle');
 function applyTheme(t) {
   const mode = t === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', mode);
-  if (themeBtn) themeBtn.textContent = mode === 'dark' ? '🌙 暗黑' : '☀️ 亮色';
+  if (themeBtn) themeBtn.textContent = mode === 'dark' ? '🌙 Dark' : '☀️ Light';
   if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#000000' : '#f2f2f7');
   try { localStorage.setItem('acCoachTheme', mode); } catch {}
 }
@@ -430,9 +430,12 @@ const getCSS = (k,f) => getComputedStyle(document.documentElement).getPropertyVa
 const validCnt = D.validCount != null ? D.validCount : D.ghostCount;
 const ncCnt = D.notCountCount != null ? D.notCountCount : 0;
 const pbMs = D.allTimeBest ? D.allTimeBest.ms : D.best.ms;
-document.getElementById('title').textContent = `${D.trackName} — ${D.car}`;
-document.getElementById('genTime').textContent = `產生時間：${D.generatedAt}`;
+document.getElementById('title').textContent = `Lihpao G2R · ${D.car}`;
+document.getElementById('genTime').textContent = `Updated ${D.generatedAt}`;
 document.getElementById('poolN').textContent = D.poolCount;
+
+const badgeEn = b => b==='lucky'?'Unstable':b==='weak'?'Improve':b==='strong'?'Strong':'Normal';
+const cornerEn = z => z.dir==='S' ? (z.id===0?'Main Straight':z.id===7?'Back Straight':'S3 Straight') : z.short;
 
 const lz = D.zones[D.luckyZone], fz = D.zones[D.focusZone];
 
@@ -445,7 +448,7 @@ const prevPbLap = lapMap.get(D.prevPbId) || pbLap;
 const lapSel = document.getElementById('lapSel');
 const btnSessBest = document.getElementById('btnSessBest');
 const sessBadge = document.getElementById('sessBadge');
-if (sessBadge) sessBadge.textContent = `本節：${D.latestSessionLabel || ''}`;
+if (sessBadge) sessBadge.textContent = `Session: ${D.latestSessionLabel || ''}`;
 
 let curSessIdx = D.defaultSessionIdx != null ? D.defaultSessionIdx : 0;
 let curLapId = D.defaultLapId != null ? D.defaultLapId : D.pbId;
@@ -496,8 +499,8 @@ function populateLapSelect(sIdx, pickLapId) {
     const isSessBest = sess && l.id === sess.bestLapId && l.valid;
     const dStr = isPb ? '★ PB' : fmtD((l.ms - pbMs) / 1000);
     const star = isSessBest ? '★ ' : '';
-    const inv = !l.valid ? ` [NOT COUNT · cut ${l.cuts}]` : '';
-    const ped = l.hasP ? ' · 踏板' : '';
+    const inv = !l.valid ? ` [INVALID · ${l.cuts} cuts]` : '';
+    const ped = l.hasP ? ' · Pedals' : '';
     opt.textContent = `${star}${fmtLap(l.ms)} (${dStr}) · ${l.date}${inv}${ped}`;
     lapSel.appendChild(opt);
   });
@@ -513,8 +516,8 @@ function renderActiveComparison() {
   const sess = (D.sessions || []).find(x => x.sessionIdx === target.sIdx);
   const isSessBest = sess && target.id === sess.bestLapId && target.valid;
 
-  A_targetLbl = isTargetPb ? '新PB' : (!target.valid ? '無效圈' : (isSessBest ? '本節最快' : '選定圈'));
-  A_baseLbl = isTargetPb ? '前PB' : 'PB';
+  A_targetLbl = isTargetPb ? 'NEW PB' : (!target.valid ? 'INVALID' : (isSessBest ? 'BEST' : 'LAP'));
+  A_baseLbl = isTargetPb ? 'PREV PB' : 'PB';
 
   const len = target.t.length;
   A_N = len;
@@ -534,15 +537,15 @@ function renderActiveComparison() {
   document.getElementById('hud2dBLbl').textContent = A_baseLbl;
 
   const diffSec = (target.ms - base.ms) / 1000;
-  const ncBadge = !target.valid ? ` · NOT COUNT (切灣 ${target.cuts} 次)` : '';
-  const pSrc = A_hasThr ? 'CSV 逐圈踏板' : (target.id === D.defaultLapId && D.hasTc ? '.tc/CSV 踏板' : '無踏板紀錄');
+  const ncBadge = !target.valid ? ` · INVALID (${target.cuts} cuts)` : '';
+  const pSrc = A_hasThr ? 'CSV Pedals' : (target.id === D.defaultLapId && D.hasTc ? '.tc Pedals' : 'No Pedals');
   document.getElementById('subtitle').textContent = `${A_targetLbl} ${fmtLap(target.ms)} (${target.date}${ncBadge}) vs ${A_baseLbl} ${fmtLap(base.ms)} · ${pSrc}`;
 
   document.getElementById('kpis').innerHTML = `
-    <div class="card ${!target.valid?'card-err':(diffSec<=0?'card-ok':'')}"><div class="kpi-lbl">${A_targetLbl} (${target.date})</div><div class="kpi-val mono ${!target.valid?'err':(diffSec<=0?'ok':'warn')}">${fmtLap(target.ms)}</div><div class="kpi-sub mono">S1 ${target.s1.toFixed(3)} · S2 ${target.s2.toFixed(3)} · S3 ${target.s3.toFixed(3)}</div></div>
-    <div class="card"><div class="kpi-lbl">${A_baseLbl} 基準 (${base.date})</div><div class="kpi-val mono">${fmtLap(base.ms)}</div><div class="kpi-sub mono">差值：<span class="${diffSec<=0?'ok':'err'}">${fmtD(diffSec)}</span> · 有效 ${validCnt} / 無效 ${ncCnt}</div></div>
-    <div class="card"><div class="kpi-lbl">各段理論最佳</div><div class="kpi-val mono" style="color:var(--c1)">${fmtSec(D.theo.total)}</div><div class="kpi-sub mono">距 PB 可撿回 <strong class="ok">${(pbMs/1000-D.theo.total).toFixed(3)}s</strong></div></div>
-    <div class="card card-warn"><div class="kpi-lbl">最不穩彎道</div><div class="kpi-val warn">${lz.short}</div><div class="kpi-sub mono">σ=${lz.std.toFixed(3)}s · 落差 ${lz.spread.toFixed(2)}s</div></div>
+    <div class="card ${!target.valid?'card-err':(diffSec<=0?'card-ok':'')}"><div class="kpi-lbl">${A_targetLbl} · ${target.date}</div><div class="kpi-val mono ${!target.valid?'err':(diffSec<=0?'ok':'warn')}">${fmtLap(target.ms)}</div><div class="kpi-sub mono">S1 ${target.s1.toFixed(3)} · S2 ${target.s2.toFixed(3)} · S3 ${target.s3.toFixed(3)}</div></div>
+    <div class="card"><div class="kpi-lbl">${A_baseLbl} · ${base.date}</div><div class="kpi-val mono">${fmtLap(base.ms)}</div><div class="kpi-sub mono">Delta <span class="${diffSec<=0?'ok':'err'}">${fmtD(diffSec)}</span> · ${validCnt} Valid / ${ncCnt} Cut</div></div>
+    <div class="card"><div class="kpi-lbl">Theoretical Best</div><div class="kpi-val mono" style="color:var(--c1)">${fmtSec(D.theo.total)}</div><div class="kpi-sub mono">Gap to PB <strong class="ok">${(pbMs/1000-D.theo.total).toFixed(3)}s</strong></div></div>
+    <div class="card card-warn"><div class="kpi-lbl">Most Unstable</div><div class="kpi-val warn">${lz.short}</div><div class="kpi-sub mono">σ ${lz.std.toFixed(3)}s · ${lz.spread.toFixed(2)}s spread</div></div>
   `;
 
   const zStats = D.zones.map(z => {
@@ -581,8 +584,8 @@ function renderActiveComparison() {
     const z = x.z, tr = document.createElement('tr'); tr.className = 'click';
     const dc = x.dT < -0.05 ? 'ok' : x.dT > 0.05 ? 'err' : 'muted';
     tr.innerHTML = `
-      <td><strong>${z.name}</strong></td>
-      <td><span class="badge b-${z.badge}">${z.badgeText}</span></td>
+      <td><strong>${cornerEn(z)}</strong></td>
+      <td><span class="badge b-${z.badge}">${z.dir==='S'?'Straight':badgeEn(z.badge)}</span></td>
       <td class="r mono ${dc}">${fmtD(x.dT)}</td>
       <td class="r mono muted">${z.std.toFixed(3)} / ${z.spread.toFixed(2)}s</td>
       <td class="r mono">${x.bSpd.toFixed(1)} / ${x.pSpd.toFixed(1)}</td>
@@ -622,7 +625,7 @@ const maxStd = Math.max(0.25, ...D.zones.filter(z=>z.dir!=='S').map(z=>z.std));
 D.zones.filter(z=>z.dir!=='S').sort((a,b)=>b.std-a.std).forEach(z => {
   const col = z.badge==='lucky' ? 'var(--warn)' : z.badge==='weak' ? 'var(--err)' : z.badge==='strong' ? 'var(--ok)' : 'var(--muted)';
   const row = document.createElement('div'); row.className = 'sbar-row';
-  row.innerHTML = `<span class="mono">${z.short}</span><div class="sbar-track"><div class="sbar-fill" style="width:${Math.min(100,z.std/maxStd*100)}%;background:${col}"></div></div><span class="mono r">σ ${z.std.toFixed(3)}</span><span class="badge b-${z.badge}" style="text-align:center">${z.badgeText}</span>`;
+  row.innerHTML = `<span class="mono">${z.short}</span><div class="sbar-track"><div class="sbar-fill" style="width:${Math.min(100,z.std/maxStd*100)}%;background:${col}"></div></div><span class="mono r">σ ${z.std.toFixed(3)}</span><span class="badge b-${z.badge}" style="text-align:center">${badgeEn(z.badge)}</span>`;
   stabEl.appendChild(row);
 });
 
@@ -645,14 +648,14 @@ D.allGhosts.forEach(g => {
 const ncWrap = document.getElementById('notCountWrap');
 const ncList = D.notCountLaps || [];
 if (ncList.length === 0) {
-  ncWrap.innerHTML = '<div class="empty-note">本節沒有 NOT COUNT 失敗圈紀錄。</div>';
+  ncWrap.innerHTML = '<div class="empty-note">No invalid / NOT COUNT laps in this session.</div>';
 } else {
   const rows = ncList.map(g => {
     const dc = g.deltaVsBest < 0 ? 'warn' : 'muted';
     const clk = lapMap.has(g.lapId) ? ` class="click" data-lapid="${g.lapId}"` : '';
-    return `<tr${clk}><td class="mono muted">${g.date}</td><td><span class="badge b-notcount">NOT COUNT</span></td><td class="r mono err">${g.cuts||0} 次</td><td class="mono">${g.file}</td><td class="r mono"><strong>${fmtLap(g.ms)}</strong></td><td class="r mono ${dc}">${fmtD(g.deltaVsBest)}</td><td class="r mono">${g.s1.toFixed(3)}</td><td class="r mono">${g.s2.toFixed(3)}</td><td class="r mono">${g.s3.toFixed(3)}</td></tr>`;
+    return `<tr${clk}><td class="mono muted">${g.date}</td><td><span class="badge b-notcount">INVALID</span></td><td class="r mono err">${g.cuts||0}</td><td class="mono">${g.file}</td><td class="r mono"><strong>${fmtLap(g.ms)}</strong></td><td class="r mono ${dc}">${fmtD(g.deltaVsBest)}</td><td class="r mono">${g.s1.toFixed(3)}</td><td class="r mono">${g.s2.toFixed(3)}</td><td class="r mono">${g.s3.toFixed(3)}</td></tr>`;
   }).join('');
-  ncWrap.innerHTML = `<div class="scroll-x"><table><thead><tr><th>時間</th><th>狀態</th><th class="r mono">切灣</th><th>檔名</th><th class="r mono">總時間</th><th class="r mono">距最佳</th><th class="r mono">S1</th><th class="r mono">S2</th><th class="r mono">S3</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  ncWrap.innerHTML = `<div class="scroll-x"><table><thead><tr><th>Time</th><th>Status</th><th class="r mono">Cuts</th><th>File</th><th class="r mono">Lap Time</th><th class="r mono">vs PB</th><th class="r mono">S1</th><th class="r mono">S2</th><th class="r mono">S3</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   ncWrap.querySelectorAll('tbody tr.click').forEach(tr => { tr.onclick = () => selectLap(Number(tr.dataset.lapid), true); });
 }
 
@@ -764,7 +767,7 @@ let camMode = 'apex', yaw = -2.2, pitch = 0.52, dist3 = 84, elev = 3, cur3 = 0.0
 
 D.zones.filter(z => z.dir !== 'S').forEach(z => {
   const opt = document.createElement('option'); opt.value = z.id;
-  const tag = z.id === D.focusZone ? ' ★重點' : (z.id === D.luckyZone ? ' !不穩' : '');
+  const tag = z.id === D.focusZone ? ' ★ Focus' : (z.id === D.luckyZone ? ' ! Unstable' : '');
   opt.textContent = `${z.short} (${fmtD(z.dBP)})${tag}`;
   c3dSel.appendChild(opt);
 });
@@ -792,7 +795,7 @@ function setCorner3d(zId) {
     prevPos: idxs.map(i => T3.cPos[i]), prevPts: idxs.map(i => sub(T3.prevPts[i])), prevSpd: idxs.map(i => T3.prevSpd[i])
   };
   cur3 = Math.max(C3.pMin, Math.min(C3.pMax, z.apexP));
-  document.getElementById('c3dTitle').textContent = `3D 走線：${z.short}`;
+  document.getElementById('c3dTitle').textContent = `3D · ${z.short}`;
   draw3d(); draw2d();
 }
 c3dSel.onchange = () => setCorner3d(Number(c3dSel.value));
@@ -937,7 +940,7 @@ function draw3d() {
     ctx.fillStyle = col; ctx.fillText(lbl, s0[0], s0[1]-11*sc);
   };
   drawCar3d(C3.prevPos, C3.prevPts, c1, 'PB');
-  drawCar3d(C3.bestPos, C3.bestPts, ok, '本節');
+  drawCar3d(C3.bestPos, C3.bestPts, ok, 'LAP');
 
   // 3D Digital HUD update
   const bs = interpN(C3.bestPos, C3.bestSpd, cur3), ps = interpN(C3.prevPos, C3.prevSpd, cur3);
@@ -957,12 +960,12 @@ function tick(ts){
   draw2d(); draw3d(); requestAnimationFrame(tick);
 }
 
-document.getElementById('play2d').onclick=e=>{play2d=!play2d;e.target.textContent=play2d?'暫停':'播放';};
+document.getElementById('play2d').onclick=e=>{play2d=!play2d;e.target.textContent=play2d?'Pause':'Play';};
 document.getElementById('spd2d').onclick=e=>{spdIdx=(spdIdx+1)%SPEEDS.length;e.target.textContent=SPEEDS[spdIdx]+'x';};
 s2.oninput=()=>{lapSec=sampleArrLen(A_tBest,s2.value/1000);draw2d();};
-document.getElementById('play3d').onclick=e=>{play3=!play3;e.target.textContent=play3?'暫停':'播放';};
+document.getElementById('play3d').onclick=e=>{play3=!play3;e.target.textContent=play3?'Pause':'Play';};
 document.getElementById('elevBtn').onclick=e=>{elev=elev===3?1:3;e.target.textContent=elev+'x';draw3d();};
-s3.oninput=()=>{play3=false;document.getElementById('play3d').textContent='播放';cur3=C3.pMin+(s3.value/1000)*(C3.pMax-C3.pMin);draw3d();};
+s3.oninput=()=>{play3=false;document.getElementById('play3d').textContent='Play';cur3=C3.pMin+(s3.value/1000)*(C3.pMax-C3.pMin);draw3d();};
 document.querySelectorAll('.cam').forEach(b=>b.onclick=()=>{
   camMode=b.dataset.cam;
   document.querySelectorAll('.cam').forEach(x=>x.classList.toggle('active',x===b));
